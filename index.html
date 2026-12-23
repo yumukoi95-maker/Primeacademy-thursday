@@ -1,0 +1,1683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>DREAMY PRIME ACADEMY: World & English Quest</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sakura: #FF7EB6;
+      --blush: #FFF0F6;
+      --lavender: #C77DFF;
+      --lavender-soft: #E0AAFF;
+      --mint: #B8F2E6;
+      --peach: #FFD166;
+      --rose-gold: #F4A6C1;
+      --ink: #3D2B4C;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Quicksand', system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(155deg, #FFF0F6 0%, #F7E8FF 48%, #E6FAF6 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', 'Quicksand', system-ui, sans-serif;
+    }
+
+    /* Pearl Glassmorphic Cards */
+    .pearl-card {
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 2px solid rgba(255, 166, 201, 0.55);
+      box-shadow: 0 10px 30px rgba(199, 125, 255, 0.16), inset 0 2px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    /* Glossy Candy 3D Buttons */
+    .candy-btn {
+      position: relative;
+      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease, filter 0.15s ease;
+      box-shadow: 0 5px 0 rgba(145, 78, 130, 0.22), 0 8px 18px rgba(255, 126, 182, 0.22);
+      cursor: pointer;
+    }
+    .candy-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.03);
+      box-shadow: 0 7px 0 rgba(145, 78, 130, 0.22), 0 12px 22px rgba(255, 126, 182, 0.28);
+    }
+    .candy-btn:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 rgba(145, 78, 130, 0.22), 0 3px 8px rgba(255, 126, 182, 0.2);
+    }
+    .candy-btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      filter: grayscale(0.25);
+    }
+
+    /* Active Student Crown Glow */
+    .student-active {
+      border-color: #FF7EB6 !important;
+      background: linear-gradient(135deg, #FFF5FA 0%, #FFE0F0 100%) !important;
+      box-shadow: 0 0 0 3px rgba(255, 126, 182, 0.35), 0 8px 18px rgba(255, 126, 182, 0.3);
+      transform: translateY(-2px);
+    }
+
+    /* Floating Sakura Petals & Sparkles */
+    .petal {
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.55;
+      animation: petalFall linear infinite;
+    }
+    @keyframes petalFall {
+      0% { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.6; }
+      85% { opacity: 0.5; }
+      100% { transform: translateY(108vh) translateX(40px) rotate(360deg); opacity: 0; }
+    }
+
+    /* Pop-in & Bounce */
+    .pop-in {
+      animation: popIn 0.34s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.9) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* Gentle Shake for Oops */
+    .gentle-shake {
+      animation: gShake 0.4s ease;
+    }
+    @keyframes gShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+      75% { transform: translateX(-4px); }
+    }
+
+    /* Mic Soundwave Equalizer */
+    .wave-bar {
+      width: 6px;
+      border-radius: 99px;
+      background: linear-gradient(to top, #FF7EB6, #C77DFF);
+      animation: wavePulse 0.65s ease-in-out infinite alternate;
+    }
+    @keyframes wavePulse {
+      0% { height: 10px; }
+      100% { height: 34px; }
+    }
+
+    /* Boss Float & Hit */
+    .boss-float {
+      animation: bossFloat 2.4s ease-in-out infinite alternate;
+    }
+    @keyframes bossFloat {
+      0% { transform: translateY(0px) rotate(-1.5deg); }
+      100% { transform: translateY(-9px) rotate(1.5deg); }
+    }
+    .boss-hit {
+      animation: bossHit 0.4s ease;
+    }
+    @keyframes bossHit {
+      0%, 100% { filter: brightness(1); transform: scale(1); }
+      40% { filter: brightness(1.8); transform: scale(0.92) rotate(5deg); }
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 120;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: rgba(255, 240, 246, 0.6); }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 126, 182, 0.45); border-radius: 99px; }
+  </style>
+</head>
+<body class="relative min-h-screen flex flex-col">
+
+  <!-- Ambient Floating Sakura Petals & Sparkles -->
+  <div id="petals-bg" class="fixed inset-0 pointer-events-none overflow-hidden z-0"></div>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Toast Banner -->
+  <div id="toast-banner" class="fixed top-4 left-1/2 -translate-x-1/2 z-[110] pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-4">
+    <div id="toast-content" class="px-5 py-2.5 rounded-full font-display font-bold text-base sm:text-lg shadow-xl border-2 border-white flex items-center gap-2"></div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- PERSISTENT CLASSROOM TOP HUD (Visible on Map & Gameplay)  -->
+  <!-- ========================================================= -->
+  <header id="classroom-hud" class="hidden sticky top-0 z-40 px-2 sm:px-4 pt-2 sm:pt-3">
+    <div class="max-w-6xl mx-auto pearl-card rounded-3xl px-3 py-2.5 sm:px-4 sm:py-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <!-- Left: Brand + Active Student -->
+        <div class="flex items-center gap-2.5">
+          <button onclick="goToHub()" class="candy-btn px-3 py-1.5 rounded-2xl bg-gradient-to-r from-pink-400 to-purple-400 text-white font-display font-bold text-xs sm:text-sm flex items-center gap-1">
+            <span>🏰</span> <span class="hidden sm:inline">Kingdom Map</span>
+          </button>
+          <div id="hud-active-banner" class="flex items-center gap-2 px-3 py-1 rounded-2xl bg-pink-50 border-2 border-pink-300">
+            <span class="text-base">👑</span>
+            <span class="text-xs font-bold text-pink-600 uppercase tracking-wide hidden md:inline">Turn:</span>
+            <span id="hud-active-name" class="font-display font-bold text-sm sm:text-base text-purple-900">Fuki</span>
+          </div>
+        </div>
+
+        <!-- Center: 5 Student Scoreboard Pills -->
+        <div id="hud-roster-pills" class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
+          <!-- Rendered dynamically -->
+        </div>
+
+        <!-- Right: Spin Button + Controls -->
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <button onclick="spinNextStudent()" class="candy-btn px-3.5 py-2 rounded-2xl bg-gradient-to-r from-amber-300 via-pink-400 to-purple-400 text-white font-display font-bold text-xs sm:text-sm flex items-center gap-1.5">
+            <span>✨</span> Spin Next!
+          </button>
+          <button onclick="openRosterSettings()" class="candy-btn p-2 rounded-2xl bg-white border-2 border-pink-200 text-purple-800 text-sm" title="Classroom Settings">
+            ⚙️
+          </button>
+          <button onclick="toggleVoice()" id="btn-voice-toggle" class="candy-btn p-2 rounded-2xl bg-white border-2 border-pink-200 text-purple-800 text-sm" title="Toggle Voice">
+            🗣️
+          </button>
+          <button onclick="toggleSfx()" id="btn-sfx-toggle" class="candy-btn p-2 rounded-2xl bg-white border-2 border-pink-200 text-purple-800 text-sm" title="Toggle Sound Effects">
+            🔊
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- 1. TITLE SCREEN                                           -->
+  <!-- ========================================================= -->
+  <section id="screen-title" class="relative z-10 flex-1 flex flex-col items-center justify-center p-4 sm:p-6">
+    <div class="w-full max-w-2xl pearl-card rounded-[2.2rem] p-6 sm:p-9 text-center pop-in relative overflow-hidden">
+      <!-- Cute Top Ribbon -->
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-pink-100 to-purple-100 border-2 border-pink-300 text-pink-600 text-xs sm:text-sm font-bold tracking-wide mb-4">
+        <span>🎀</span> Reach Higher 1A • World Flags • Currencies • Speaking <span>🌸</span>
+      </div>
+
+      <h1 class="text-4xl sm:text-6xl font-display font-bold leading-tight bg-gradient-to-r from-pink-500 via-purple-500 to-amber-500 bg-clip-text text-transparent">
+        DREAMY PRIME ACADEMY
+      </h1>
+      <p class="font-display font-semibold text-lg sm:text-2xl text-purple-700 mt-1 mb-5">
+        ✨ World & English Quest ✨
+      </p>
+
+      <!-- 5 Students Avatar Showcase -->
+      <div id="title-students-row" class="grid grid-cols-5 gap-2 sm:gap-3 mb-6">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-2 mb-6 text-xs sm:text-sm font-bold text-purple-700">
+        <span class="px-3 py-1 rounded-full bg-mint-100 bg-emerald-50 border border-emerald-200">🕊️ Zero Timers — Play Calmly!</span>
+        <span class="px-3 py-1 rounded-full bg-pink-50 border border-pink-200">🎲 Fair Random Turns</span>
+        <span class="px-3 py-1 rounded-full bg-purple-50 border border-purple-200">🎤 Speak-to-Check Studio</span>
+      </div>
+
+      <button onclick="enterAcademy()" class="candy-btn w-full sm:w-auto px-10 py-4 rounded-full bg-gradient-to-r from-pink-400 via-fuchsia-400 to-purple-500 text-white font-display font-bold text-2xl tracking-wide inline-flex items-center justify-center gap-3">
+        <span>👑</span> ENTER THE ACADEMY <span>✨</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 2. DREAMY KINGDOM MAP (8 ZONES HUB)                       -->
+  <!-- ========================================================= -->
+  <section id="screen-hub" class="hidden relative z-10 flex-1 max-w-6xl w-full mx-auto p-3 sm:p-5">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-4 px-1">
+      <div>
+        <h2 class="font-display font-bold text-2xl sm:text-3xl text-purple-900">🌸 Dreamy Kingdom Map</h2>
+        <p class="text-xs sm:text-sm font-semibold text-purple-600">All 8 zones are open! Spin a student's name and pick any adventure together.</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-white/85 border-2 border-pink-200 cursor-pointer text-xs font-bold text-purple-800 shadow-sm">
+          <input id="auto-spin-toggle" type="checkbox" checked onchange="STATE.autoSpin = this.checked" class="accent-pink-500 w-4 h-4">
+          <span>🎲 Auto-Spin Next Turn</span>
+        </label>
+        <button onclick="openChampionsModal()" class="candy-btn px-3.5 py-2 rounded-2xl bg-amber-300 text-purple-950 font-display font-bold text-xs sm:text-sm">
+          🏆 Scoreboard
+        </button>
+      </div>
+    </div>
+
+    <div id="hub-zones-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pb-8">
+      <!-- Rendered dynamically -->
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 3. GAMEPLAY ARENA (NO TIMERS!)                            -->
+  <!-- ========================================================= -->
+  <section id="screen-game" class="hidden relative z-10 flex-1 flex flex-col max-w-5xl w-full mx-auto p-3 sm:p-5">
+    <!-- Zone Sub-Header -->
+    <div class="pearl-card rounded-2xl px-4 py-2.5 mb-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <span id="zone-header-icon" class="text-2xl">🎀</span>
+        <div>
+          <h2 id="zone-header-title" class="font-display font-bold text-base sm:text-lg text-purple-900 leading-tight">Zone</h2>
+          <div id="zone-header-sub" class="text-xs font-bold text-pink-600">Question 1</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <div class="w-28 sm:w-40 h-3 bg-pink-100 rounded-full overflow-hidden border border-pink-200">
+          <div id="zone-progress-bar" class="h-full bg-gradient-to-r from-pink-400 via-purple-400 to-amber-300 transition-all duration-300" style="width:0%"></div>
+        </div>
+        <button onclick="skipToNextQuestion()" class="candy-btn px-3 py-1 rounded-xl bg-white border border-pink-200 text-purple-700 font-bold text-xs">
+          Skip →
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Interactive Stage -->
+    <main id="game-stage" class="flex-1 pearl-card rounded-[2rem] p-4 sm:p-6 flex flex-col justify-between relative overflow-hidden">
+      <!-- Dynamic Zone Content -->
+    </main>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 4. MODAL OVERLAY (ROULETTE / SETTINGS / CHAMPIONS)        -->
+  <!-- ========================================================= -->
+  <div id="modal-overlay" class="hidden fixed inset-0 z-[100] bg-purple-950/45 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="modal-box" class="pearl-card rounded-[2rem] max-w-lg w-full p-6 sm:p-7 pop-in max-h-[90vh] overflow-y-auto relative">
+      <!-- Dynamic modal content -->
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT ENGINE                                         -->
+  <!-- ========================================================= -->
+  <script>
+    /* ============================================================
+       1. STUDENT ROSTER & CUSTOM KAWAII SVG AVATARS
+       ============================================================ */
+    function makeAvatarSVG(type) {
+      const configs = {
+        fuki:   { bg: '#FFE0F0', hair: '#4A2C40', accent: '#FF7EB6', badge: '🌸', crown: true },
+        anne:   { bg: '#F0E0FF', hair: '#5A3D6B', accent: '#C77DFF', badge: '🎀', crown: false },
+        yuzuki: { bg: '#FFF3D6', hair: '#5C3A21', accent: '#FFB703', badge: '🌙', crown: false },
+        haruto: { bg: '#DFF4FF', hair: '#2B3A67', accent: '#38BDF8', badge: '⭐', boy: true },
+        koto:   { bg: '#DFFAF2', hair: '#3B2F4A', accent: '#2DD4BF', badge: '💖', crown: false }
+      };
+      const c = configs[type] || configs.fuki;
+      return `
+        <svg viewBox="0 0 80 80" class="w-full h-full">
+          <circle cx="40" cy="40" r="38" fill="${c.bg}" stroke="${c.accent}" stroke-width="3.5"/>
+          ${c.boy
+            ? `<path d="M18,38 Q22,14 40,14 Q58,14 62,38 Q54,26 40,26 Q26,26 18,38 Z" fill="${c.hair}"/>`
+            : `<path d="M16,46 Q16,14 40,14 Q64,14 64,46 L60,64 Q40,58 20,64 Z" fill="${c.hair}"/>`
+          }
+          <circle cx="40" cy="44" r="18" fill="#FFE5D9"/>
+          <!-- Eyes -->
+          <circle cx="33" cy="43" r="2.7" fill="#3D2B4C"/>
+          <circle cx="47" cy="43" r="2.7" fill="#3D2B4C"/>
+          <circle cx="34" cy="42" r="0.9" fill="#FFF"/>
+          <circle cx="48" cy="42" r="0.9" fill="#FFF"/>
+          <!-- Rosy Cheeks -->
+          <ellipse cx="28" cy="48" rx="3.5" ry="2" fill="#FF9EBB" opacity="0.7"/>
+          <ellipse cx="52" cy="48" rx="3.5" ry="2" fill="#FF9EBB" opacity="0.7"/>
+          <!-- Happy Smile -->
+          <path d="M35,50 Q40,55 45,50" fill="none" stroke="#3D2B4C" stroke-width="2.2" stroke-linecap="round"/>
+          <!-- Accessory -->
+          ${c.boy
+            ? `<polygon points="40,7 43,14 50,14 44,18 46,25 40,21 34,25 36,18 30,14 37,14" fill="#FFD166" stroke="#F59E0B" stroke-width="1"/>`
+            : `<circle cx="56" cy="24" r="6" fill="${c.accent}" stroke="#FFF" stroke-width="1.5"/><circle cx="24" cy="24" r="6" fill="${c.accent}" stroke="#FFF" stroke-width="1.5"/>`
+          }
+        </svg>
+      `;
+    }
+
+    const STUDENTS = [
+      { id: 'fuki',   name: 'Fuki',     spoken: 'Fuki',     gender: 'girl', stars: 0, active: true, badgeColor: 'bg-pink-100 border-pink-300 text-pink-700',     callouts: ["It's Fuki's turn!", "Shine bright, Fuki!", "You've got this, Fuki!"] },
+      { id: 'anne',   name: 'Anne',     spoken: 'Anne',     gender: 'girl', stars: 0, active: true, badgeColor: 'bg-purple-100 border-purple-300 text-purple-700', callouts: ["Let's go, Anne!", "It's Anne's turn!", "Sparkle time, Anne!"] },
+      { id: 'yuzuki', name: 'Yuzuki.H', spoken: 'Yuzuki H', gender: 'girl', stars: 0, active: true, badgeColor: 'bg-amber-100 border-amber-300 text-amber-800',   callouts: ["Your turn, Yuzuki H!", "Way to go, Yuzuki H!", "It's Yuzuki H's turn!"] },
+      { id: 'haruto', name: 'Haruto',   spoken: 'Haruto',   gender: 'boy',  stars: 0, active: true, badgeColor: 'bg-sky-100 border-sky-300 text-sky-700',         callouts: ["Haruto, you're up!", "Star Prince Haruto, let's go!", "It's Haruto's turn!"] },
+      { id: 'koto',   name: 'Koto',     spoken: 'Koto',     gender: 'girl', stars: 0, active: true, badgeColor: 'bg-teal-100 border-teal-300 text-teal-700',       callouts: ["Shine bright, Koto!", "It's Koto's turn!", "Let's go, Koto!"] }
+    ];
+
+    const ZONES = [
+      { id: 1, title: "Phonics & Vocab Boutique", sub: "Long i & Key Words (16 Pictures)", icon: "🎀", grad: "from-pink-400 to-rose-400", domain: "vocab" },
+      { id: 2, title: "Confusing World Flags", sub: "18 Tricky Look-Alike SVG Flags!", icon: "🚩", grad: "from-purple-400 to-indigo-400", domain: "flags" },
+      { id: 3, title: "Confusing Currencies Vault", sub: "16 World Bills & Coin Traps!", icon: "💎", grad: "from-amber-400 to-orange-400", domain: "currency" },
+      { id: 4, title: "Pronunciation Star Studio", sub: "Speak-to-Check Live Mic!", icon: "🎤", grad: "from-fuchsia-400 to-pink-500", domain: "speaking" },
+      { id: 5, title: "Sparkle Spelling Doctor", sub: "Fix Broken Words & Letters!", icon: "🩺", grad: "from-teal-400 to-emerald-400", domain: "spelling" },
+      { id: 6, title: "Poem, Rhymes & Idea Web", sub: "Delivery Poem & Thinking Map", icon: "🌸", grad: "from-sky-400 to-indigo-400", domain: "reading" },
+      { id: 7, title: "Grammar & Verb Café", sub: "Subject-Verb Agreement", icon: "🧁", grad: "from-rose-400 to-pink-500", domain: "grammar" },
+      { id: 8, title: "Grand Tiara Boss Showdown", sub: "Team Finale vs Mix-Up Dragon!", icon: "👑", grad: "from-amber-400 via-pink-500 to-purple-500", domain: "boss" }
+    ];
+
+    const STATE = {
+      currentStudentIdx: 0,
+      turnBag: [],
+      autoSpin: true,
+      voiceEnabled: true,
+      sfxEnabled: true,
+      activeZone: null,
+      roundIdx: 0,
+      totalRounds: 0,
+      locked: false,
+      zoneStars: { 1:0, 2:0, 3:0, 4:0, 5:0, 6:0, 7:0, 8:0 },
+      studentBadges: {} // tracks per-student domain wins
+    };
+    STUDENTS.forEach(s => { STATE.studentBadges[s.id] = { flags:0, currency:0, spelling:0, speaking:0, vocab:0, grammar:0, reading:0 }; });
+
+    /* ============================================================
+       2. AUDIO & VOICE ENGINE (Adult Male English Voice Priority)
+       ============================================================ */
+    const AudioEngine = (() => {
+      let ctx = null;
+      function getCtx() {
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) ctx = new AC();
+        }
+        if (ctx && ctx.state === 'suspended') ctx.resume();
+        return ctx;
+      }
+
+      function tone(freq, type, dur, vol = 0.14, delay = 0) {
+        if (!STATE.sfxEnabled) return;
+        const c = getCtx();
+        if (!c) return;
+        const o = c.createOscillator();
+        const g = c.createGain();
+        o.type = type;
+        o.frequency.setValueAtTime(freq, c.currentTime + delay);
+        g.gain.setValueAtTime(vol, c.currentTime + delay);
+        g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + delay + dur);
+        o.connect(g);
+        g.connect(c.destination);
+        o.start(c.currentTime + delay);
+        o.stop(c.currentTime + delay + dur);
+      }
+
+      function pickMaleVoice() {
+        if (!('speechSynthesis' in window)) return null;
+        const voices = window.speechSynthesis.getVoices();
+        if (!voices.length) return null;
+        const maleRegex = /(google uk english male|google us english male|daniel|alex|aaron|arthur|fred|david|mark|james|oliver|george|male)/i;
+        return voices.find(v => /en/i.test(v.lang) && maleRegex.test(v.name))
+            || voices.find(v => /en-US/i.test(v.lang))
+            || voices.find(v => /en/i.test(v.lang))
+            || voices[0];
+      }
+
+      return {
+        click() { tone(620, 'sine', 0.06, 0.1); },
+        tick() { tone(840, 'triangle', 0.04, 0.08); },
+        harp() {
+          [523, 659, 784, 1046, 1318].forEach((f, i) => tone(f, 'sine', 0.22, 0.12, i * 0.06));
+        },
+        correct() {
+          tone(587, 'triangle', 0.12, 0.15, 0);
+          tone(784, 'triangle', 0.14, 0.15, 0.08);
+          tone(1046, 'sine', 0.22, 0.15, 0.16);
+        },
+        wrong() {
+          tone(280, 'sine', 0.16, 0.12, 0);
+          tone(220, 'sine', 0.22, 0.12, 0.12);
+        },
+        victory() {
+          [523, 659, 784, 1046, 784, 1046].forEach((f, i) => tone(f, 'triangle', 0.24, 0.15, i * 0.1));
+        },
+        speak(text, rate = 0.94) {
+          if (!STATE.voiceEnabled || !('speechSynthesis' in window)) return;
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = 'en-US';
+          u.rate = rate;
+          const v = pickMaleVoice();
+          if (v) u.voice = v;
+          window.speechSynthesis.speak(u);
+        }
+      };
+    })();
+
+    /* ============================================================
+       3. PETALS, CONFETTI, TOASTS & UTILITIES
+       ============================================================ */
+    function initPetals() {
+      const box = document.getElementById('petals-bg');
+      const icons = ['🌸', '✨', '💖', '⭐', '🎀'];
+      for (let i = 0; i < 18; i++) {
+        const el = document.createElement('div');
+        el.className = 'petal';
+        el.textContent = icons[i % icons.length];
+        el.style.left = (Math.random() * 100) + 'vw';
+        el.style.fontSize = (14 + Math.random() * 14) + 'px';
+        el.style.animationDuration = (11 + Math.random() * 12) + 's';
+        el.style.animationDelay = (-Math.random() * 15) + 's';
+        box.appendChild(el);
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg, type = 'success') {
+      const b = document.getElementById('toast-banner');
+      const c = document.getElementById('toast-content');
+      const cls = {
+        success: 'bg-gradient-to-r from-emerald-400 to-teal-400 text-white',
+        error: 'bg-gradient-to-r from-rose-400 to-pink-500 text-white',
+        info: 'bg-gradient-to-r from-purple-400 to-pink-400 text-white'
+      };
+      c.className = `px-5 py-2.5 rounded-full font-display font-bold text-base sm:text-lg shadow-xl border-2 border-white flex items-center gap-2 ${cls[type] || cls.info}`;
+      c.innerHTML = msg;
+      b.classList.remove('opacity-0', '-translate-y-4');
+      b.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        b.classList.add('opacity-0', '-translate-y-4');
+        b.classList.remove('opacity-100', 'translate-y-0');
+      }, 1900);
+    }
+
+    function launchConfetti(ms = 2200) {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#FF7EB6', '#C77DFF', '#FFD166', '#B8F2E6', '#38BDF8', '#FFFFFF'];
+      const pieces = Array.from({ length: 90 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * canvas.height * 0.4,
+        w: 8 + Math.random() * 7,
+        h: 5 + Math.random() * 6,
+        vx: (Math.random() - 0.5) * 4,
+        vy: 3 + Math.random() * 4.5,
+        rot: Math.random() * 360,
+        vrot: (Math.random() - 0.5) * 9,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      }));
+      const start = performance.now();
+      function frame(now) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.x += p.vx; p.y += p.vy; p.rot += p.vrot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot * Math.PI / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+          ctx.restore();
+        });
+        if (now - start < ms) requestAnimationFrame(frame);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    /* ============================================================
+       4. STUDENT TURN SYSTEM (FAIR SHUFFLE-BAG + ROULETTE)
+       ============================================================ */
+    function getActiveStudent() {
+      return STUDENTS[STATE.currentStudentIdx];
+    }
+
+    function selectStudentManual(idx) {
+      AudioEngine.click();
+      STATE.currentStudentIdx = idx;
+      renderClassroomHUD();
+      const s = STUDENTS[idx];
+      AudioEngine.speak(s.callouts[0]);
+      showToast(`👑 Now playing: ${s.name}!`, 'info');
+    }
+
+    function drawFromFairBag() {
+      const activeIndices = STUDENTS.map((s, i) => s.active ? i : -1).filter(i => i >= 0);
+      if (!activeIndices.length) return 0;
+      STATE.turnBag = STATE.turnBag.filter(i => activeIndices.includes(i));
+      if (!STATE.turnBag.length) {
+        STATE.turnBag = shuffle(activeIndices);
+        if (STATE.turnBag.length > 1 && STATE.turnBag[0] === STATE.currentStudentIdx) {
+          STATE.turnBag.push(STATE.turnBag.shift());
+        }
+      }
+      return STATE.turnBag.shift();
+    }
+
+    function spinNextStudent(onComplete = null) {
+      const activeIndices = STUDENTS.map((s, i) => s.active ? i : -1).filter(i => i >= 0);
+      if (!activeIndices.length) return;
+      const targetIdx = drawFromFairBag();
+      const target = STUDENTS[targetIdx];
+
+      const overlay = document.getElementById('modal-overlay');
+      const box = document.getElementById('modal-box');
+      overlay.classList.remove('hidden');
+
+      box.innerHTML = `
+        <div class="text-center py-2">
+          <div class="text-xs font-bold uppercase tracking-widest text-pink-500 mb-1">✨ Sparkle Turn Roulette ✨</div>
+          <h3 class="font-display font-bold text-2xl text-purple-900 mb-4">Who's Up Next?!</h3>
+          <div id="roulette-avatar" class="w-28 h-28 mx-auto mb-3 transition-transform duration-100"></div>
+          <div id="roulette-name" class="font-display font-bold text-3xl text-pink-600 mb-4">...</div>
+          <div id="roulette-done-btn" class="hidden">
+            <button onclick="closeModal(); ${onComplete ? 'window._afterSpin && window._afterSpin()' : ''}" class="candy-btn px-8 py-3 rounded-full bg-gradient-to-r from-pink-400 to-purple-500 text-white font-display font-bold text-lg">
+              Let's Play! 🌟
+            </button>
+          </div>
+        </div>
+      `;
+      window._afterSpin = onComplete;
+
+      let ticks = 0;
+      const totalTicks = 14;
+      function step() {
+        ticks++;
+        const showIdx = ticks >= totalTicks ? targetIdx : activeIndices[ticks % activeIndices.length];
+        const st = STUDENTS[showIdx];
+        document.getElementById('roulette-avatar').innerHTML = makeAvatarSVG(st.id);
+        document.getElementById('roulette-name').textContent = st.name;
+
+        if (ticks < totalTicks) {
+          AudioEngine.tick();
+          setTimeout(step, 70 + ticks * 12);
+        } else {
+          STATE.currentStudentIdx = targetIdx;
+          renderClassroomHUD();
+          AudioEngine.harp();
+          launchConfetti(1400);
+          const phrase = target.callouts[Math.floor(Math.random() * target.callouts.length)];
+          AudioEngine.speak(phrase);
+          document.getElementById('roulette-name').innerHTML = `👑 ${target.name}!`;
+          document.getElementById('roulette-done-btn').classList.remove('hidden');
+        }
+      }
+      step();
+    }
+
+    function awardStarToCurrent(domain, amount = 1) {
+      const s = getActiveStudent();
+      s.stars += amount;
+      if (domain && STATE.studentBadges[s.id][domain] !== undefined) {
+        STATE.studentBadges[s.id][domain] += amount;
+      }
+      if (STATE.activeZone) {
+        STATE.zoneStars[STATE.activeZone.id] = (STATE.zoneStars[STATE.activeZone.id] || 0) + amount;
+      }
+      renderClassroomHUD();
+    }
+
+    function renderClassroomHUD() {
+      const active = getActiveStudent();
+      document.getElementById('hud-active-name').textContent = active.name;
+      const pills = document.getElementById('hud-roster-pills');
+      pills.innerHTML = STUDENTS.map((s, idx) => `
+        <button onclick="selectStudentManual(${idx})" class="candy-btn flex items-center gap-1.5 px-2.5 py-1 rounded-full border-2 transition ${
+          idx === STATE.currentStudentIdx ? 'student-active' : 'bg-white/90 border-pink-200'
+        } ${!s.active ? 'opacity-40' : ''}">
+          <div class="w-6 h-6">${makeAvatarSVG(s.id)}</div>
+          <span class="font-display font-bold text-xs text-purple-900">${s.name}</span>
+          <span class="text-xs font-extrabold text-amber-500">★${s.stars}</span>
+        </button>
+      `).join('');
+    }
+
+    function toggleVoice() {
+      STATE.voiceEnabled = !STATE.voiceEnabled;
+      document.getElementById('btn-voice-toggle').textContent = STATE.voiceEnabled ? '🗣️' : '🤐';
+      showToast(STATE.voiceEnabled ? '🗣️ Voice ON' : '🤐 Voice OFF', 'info');
+    }
+
+    function toggleSfx() {
+      STATE.sfxEnabled = !STATE.sfxEnabled;
+      document.getElementById('btn-sfx-toggle').textContent = STATE.sfxEnabled ? '🔊' : '🔇';
+    }
+
+    function openRosterSettings() {
+      AudioEngine.click();
+      const overlay = document.getElementById('modal-overlay');
+      const box = document.getElementById('modal-box');
+      overlay.classList.remove('hidden');
+      box.innerHTML = `
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-display font-bold text-2xl text-purple-900">⚙️ Classroom Roster</h3>
+            <button onclick="closeModal()" class="candy-btn px-3 py-1 rounded-xl bg-pink-100 text-pink-700 font-bold">✕</button>
+          </div>
+          <p class="text-xs font-semibold text-purple-600 mb-3">Toggle students present today, or reset stars:</p>
+          <div class="space-y-2 mb-5">
+            ${STUDENTS.map((s, idx) => `
+              <label class="flex items-center justify-between p-2.5 rounded-2xl bg-pink-50/70 border border-pink-200 cursor-pointer">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-9 h-9">${makeAvatarSVG(s.id)}</div>
+                  <span class="font-display font-bold text-purple-900">${s.name}</span>
+                  <span class="text-xs font-bold text-amber-600">★ ${s.stars}</span>
+                </div>
+                <input type="checkbox" ${s.active ? 'checked' : ''} onchange="STUDENTS[${idx}].active = this.checked; renderClassroomHUD();" class="accent-pink-500 w-5 h-5">
+              </label>
+            `).join('')}
+          </div>
+          <div class="flex justify-between gap-2">
+            <button onclick="STUDENTS.forEach(s=>s.stars=0); renderClassroomHUD(); closeModal(); showToast('Stars reset!','info');" class="candy-btn px-4 py-2 rounded-2xl bg-rose-100 text-rose-700 font-bold text-sm">Reset Stars</button>
+            <button onclick="closeModal()" class="candy-btn px-6 py-2 rounded-2xl bg-gradient-to-r from-pink-400 to-purple-400 text-white font-display font-bold">Done ✨</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function openChampionsModal(isBossWin = false) {
+      AudioEngine.victory();
+      if (isBossWin) launchConfetti(3200);
+      const sorted = [...STUDENTS].sort((a, b) => b.stars - a.stars);
+      const overlay = document.getElementById('modal-overlay');
+      const box = document.getElementById('modal-box');
+      overlay.classList.remove('hidden');
+
+      const getMvpTag = (s) => {
+        const b = STATE.studentBadges[s.id];
+        const top = Object.entries(b).sort((x,y) => y[1] - x[1])[0];
+        const map = { flags: '🚩 Flag Genius', currency: '💎 Currency Star', spelling: '🩺 Spelling Doctor', speaking: '🎤 Voice Idol', vocab: '🎀 Vocab Star', grammar: '🧁 Grammar Pro', reading: '🌸 Reading Star' };
+        return top && top[1] > 0 ? map[top[0]] : '✨ Prime Sparkle';
+      };
+
+      box.innerHTML = `
+        <div class="text-center">
+          <div class="text-5xl mb-1">${isBossWin ? '👑' : '🏆'}</div>
+          <h2 class="font-display font-bold text-3xl text-purple-900">${isBossWin ? 'CLASS CHAMPIONS!' : 'Classroom Scoreboard'}</h2>
+          <p class="text-xs font-bold text-pink-600 mb-4">Dreamy Prime Academy • Certificate of Excellence</p>
+          <div class="space-y-2.5 mb-5 text-left">
+            ${sorted.map((s, i) => `
+              <div class="flex items-center justify-between p-3 rounded-2xl ${i === 0 ? 'bg-gradient-to-r from-amber-100 to-pink-100 border-2 border-amber-300' : 'bg-white border border-pink-200'}">
+                <div class="flex items-center gap-3">
+                  <span class="font-display font-bold text-lg text-purple-700 w-5">#${i+1}</span>
+                  <div class="w-10 h-10">${makeAvatarSVG(s.id)}</div>
+                  <div>
+                    <div class="font-display font-bold text-purple-900">${s.name}</div>
+                    <div class="text-[11px] font-bold text-pink-600">${getMvpTag(s)}</div>
+                  </div>
+                </div>
+                <div class="font-display font-bold text-xl text-amber-500">★ ${s.stars}</div>
+              </div>
+            `).join('')}
+          </div>
+          <button onclick="closeModal(); goToHub();" class="candy-btn px-8 py-3 rounded-full bg-gradient-to-r from-pink-400 to-purple-500 text-white font-display font-bold text-lg">
+            Back to Kingdom Map 🌸
+          </button>
+        </div>
+      `;
+    }
+
+    function closeModal() {
+      document.getElementById('modal-overlay').classList.add('hidden');
+    }
+
+    /* ============================================================
+       5. NAVIGATION & HUB RENDERING
+       ============================================================ */
+    function enterAcademy() {
+      AudioEngine.harp();
+      document.getElementById('screen-title').classList.add('hidden');
+      document.getElementById('classroom-hud').classList.remove('hidden');
+      goToHub();
+      spinNextStudent();
+    }
+
+    function goToHub() {
+      AudioEngine.click();
+      document.getElementById('screen-game').classList.add('hidden');
+      document.getElementById('screen-hub').classList.remove('hidden');
+      renderClassroomHUD();
+      renderHub();
+    }
+
+    function renderHub() {
+      const grid = document.getElementById('hub-zones-grid');
+      grid.innerHTML = ZONES.map(z => `
+        <button onclick="startZone(${z.id})" class="candy-btn pearl-card text-left p-4 rounded-3xl flex flex-col justify-between min-h-[160px] hover:border-pink-400">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${z.grad} flex items-center justify-center text-2xl shadow-md text-white">
+                ${z.icon}
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-700 font-display font-bold text-xs">
+                ★ ${STATE.zoneStars[z.id] || 0}
+              </span>
+            </div>
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-pink-500">Zone ${z.id}</div>
+            <h3 class="font-display font-bold text-lg text-purple-900 leading-snug mt-0.5">${z.title}</h3>
+          </div>
+          <div class="mt-3 pt-2 border-t border-pink-100 flex items-center justify-between text-xs font-bold text-purple-600">
+            <span>${z.sub}</span>
+            <span class="text-pink-500">PLAY →</span>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    function startZone(id) {
+      AudioEngine.click();
+      const z = ZONES.find(x => x.id === id);
+      STATE.activeZone = z;
+      STATE.roundIdx = 0;
+      STATE.locked = false;
+      document.getElementById('screen-hub').classList.add('hidden');
+      document.getElementById('screen-game').classList.remove('hidden');
+      document.getElementById('zone-header-icon').textContent = z.icon;
+      document.getElementById('zone-header-title').textContent = z.title;
+
+      const starters = { 1:startZ1, 2:startZ2, 3:startZ3, 4:startZ4, 5:startZ5, 6:startZ6, 7:startZ7, 8:startZ8 };
+      starters[id]();
+    }
+
+    function updateZoneProgress(label) {
+      document.getElementById('zone-header-sub').textContent = label;
+      const pct = STATE.totalRounds > 0 ? Math.min(100, Math.round((STATE.roundIdx / STATE.totalRounds) * 100)) : 0;
+      document.getElementById('zone-progress-bar').style.width = pct + '%';
+    }
+
+    let currentAdvanceFn = null;
+    function skipToNextQuestion() {
+      AudioEngine.click();
+      STATE.roundIdx++;
+      if (currentAdvanceFn) currentAdvanceFn();
+    }
+
+    function advanceAfterAnswer(nextFn) {
+      STATE.roundIdx++;
+      if (STATE.autoSpin && STATE.roundIdx < STATE.totalRounds) {
+        spinNextStudent(nextFn);
+      } else {
+        nextFn();
+      }
+    }
+
+    /* ============================================================
+       6. CUSTOM INLINE SVG ILLUSTRATION LIBRARY (PICTURES!)
+       ============================================================ */
+    function getVocabSVG(key) {
+      const svgs = {
+        delivery: `<svg viewBox="0 0 180 110" class="w-44 h-28 mx-auto"><rect x="12" y="26" width="96" height="54" rx="10" fill="#FF7EB6" stroke="#fff" stroke-width="3"/><text x="60" y="58" text-anchor="middle" fill="#fff" font-family="Fredoka" font-weight="700" font-size="14">DELIVERY</text><path d="M108,36 L146,36 L160,58 L160,80 L108,80 Z" fill="#C77DFF" stroke="#fff" stroke-width="3"/><path d="M114,42 L140,42 L149,56 L114,56 Z" fill="#E0F2FE"/><circle cx="42" cy="82" r="13" fill="#3D2B4C" stroke="#FFD166" stroke-width="3"/><circle cx="136" cy="82" r="13" fill="#3D2B4C" stroke="#FFD166" stroke-width="3"/></svg>`,
+        factory: `<svg viewBox="0 0 180 110" class="w-44 h-28 mx-auto"><rect x="24" y="48" width="132" height="50" rx="8" fill="#E0AAFF" stroke="#7B2CBF" stroke-width="3"/><rect x="115" y="16" width="22" height="34" fill="#9D4EDD"/><circle cx="126" cy="10" r="8" fill="#FFF" opacity="0.85"/><circle cx="140" cy="6" r="6" fill="#FFF" opacity="0.7"/><rect x="40" y="64" width="22" height="20" rx="4" fill="#FFD166"/><rect x="74" y="64" width="22" height="20" rx="4" fill="#FFD166"/><rect x="108" y="64" width="22" height="20" rx="4" fill="#FFD166"/></svg>`,
+        service: `<svg viewBox="0 0 180 110" class="w-44 h-28 mx-auto"><circle cx="90" cy="55" r="44" fill="#FFE0F0" stroke="#FF7EB6" stroke-width="3"/><text x="90" y="68" text-anchor="middle" font-size="48">💇‍♀️</text></svg>`,
+        worker: `<svg viewBox="0 0 180 110" class="w-44 h-28 mx-auto"><circle cx="90" cy="55" r="44" fill="#FFF3D6" stroke="#FFB703" stroke-width="3"/><text x="90" y="68" text-anchor="middle" font-size="48">👩‍🍳</text></svg>`,
+        ship: `<svg viewBox="0 0 180 110" class="w-44 h-28 mx-auto"><path d="M18,74 Q90,94 162,74 L148,94 L32,94 Z" fill="#38BDF8" stroke="#0284C7" stroke-width="3"/><rect x="44" y="48" width="26" height="22" fill="#FF7EB6" stroke="#fff" stroke-width="2"/><rect x="72" y="48" width="26" height="22" fill="#FFD166" stroke="#fff" stroke-width="2"/><rect x="100" y="48" width="26" height="22" fill="#C77DFF" stroke="#fff" stroke-width="2"/><rect x="78" y="28" width="16" height="20" fill="#FFF" stroke="#0284C7" stroke-width="2"/></svg>`,
+        count: `<svg viewBox="0 0 180 110" class="w-44 h-28 mx-auto"><circle cx="52" cy="58" r="24" fill="#FFD166" stroke="#F59E0B" stroke-width="3"/><text x="52" y="66" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="22" fill="#92400E">10¢</text><circle cx="94" cy="46" r="24" fill="#FDE047" stroke="#EAB308" stroke-width="3"/><text x="94" y="54" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="22" fill="#854D0E">25¢</text><circle cx="132" cy="64" r="20" fill="#FDBA74" stroke="#EA580C" stroke-width="3"/><text x="132" y="71" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="18" fill="#7C2D12">1¢</text></svg>`,
+        bring: `<svg viewBox="0 0 180 110" class="w-44 h-28 mx-auto"><rect x="52" y="24" width="76" height="72" rx="22" fill="#FF7EB6" stroke="#BE185D" stroke-width="3"/><rect x="64" y="56" width="52" height="28" rx="10" fill="#FBCFE8" stroke="#BE185D" stroke-width="2"/><path d="M74,24 Q90,6 106,24" fill="none" stroke="#BE185D" stroke-width="4"/></svg>`,
+        earn: `<svg viewBox="0 0 180 110" class="w-44 h-28 mx-auto"><circle cx="90" cy="55" r="44" fill="#DFFAF2" stroke="#10B981" stroke-width="3"/><text x="90" y="68" text-anchor="middle" font-size="46">💵✨</text></svg>`,
+        store: `<svg viewBox="0 0 180 110" class="w-44 h-28 mx-auto"><rect x="30" y="42" width="120" height="56" rx="8" fill="#FFF0F6" stroke="#FF7EB6" stroke-width="3"/><path d="M24,42 L34,20 L146,20 L156,42 Z" fill="#FF7EB6"/><rect x="74" y="60" width="32" height="38" rx="4" fill="#C77DFF"/><text x="90" y="36" text-anchor="middle" fill="#fff" font-family="Fredoka" font-weight="700" font-size="14">STORE</text></svg>`,
+        neighborhood: `<svg viewBox="0 0 180 110" class="w-44 h-28 mx-auto"><polygon points="24,52 54,26 84,52" fill="#FF7EB6"/><rect x="32" y="52" width="44" height="40" fill="#FFF" stroke="#FF7EB6" stroke-width="2.5"/><polygon points="94,52 124,26 154,52" fill="#C77DFF"/><rect x="102" y="52" width="44" height="40" fill="#FFF" stroke="#C77DFF" stroke-width="2.5"/></svg>`,
+        pie: `<svg viewBox="0 0 180 110" class="w-44 h-28 mx-auto"><circle cx="90" cy="55" r="44" fill="#FFF3D6" stroke="#F59E0B" stroke-width="3"/><text x="90" y="70" text-anchor="middle" font-size="52">🥧</text></svg>`,
+        tie: `<svg viewBox="0 0 180 110" class="w-44 h-28 mx-auto"><circle cx="90" cy="55" r="44" fill="#E0F2FE" stroke="#38BDF8" stroke-width="3"/><text x="90" y="70" text-anchor="middle" font-size="52">👔</text></svg>`,
+        night: `<svg viewBox="0 0 180 110" class="w-44 h-28 mx-auto"><rect x="20" y="14" width="140" height="82" rx="18" fill="#312E81"/><text x="90" y="68" text-anchor="middle" font-size="44">🌙✨</text></svg>`,
+        light: `<svg viewBox="0 0 180 110" class="w-44 h-28 mx-auto"><circle cx="90" cy="55" r="44" fill="#FEF9C3" stroke="#EAB308" stroke-width="3"/><text x="90" y="70" text-anchor="middle" font-size="52">💡</text></svg>`,
+        fly: `<svg viewBox="0 0 180 110" class="w-44 h-28 mx-auto"><circle cx="90" cy="55" r="44" fill="#E0F2FE" stroke="#38BDF8" stroke-width="3"/><text x="90" y="70" text-anchor="middle" font-size="52">🦋</text></svg>`,
+        fry: `<svg viewBox="0 0 180 110" class="w-44 h-28 mx-auto"><circle cx="90" cy="55" r="44" fill="#FFE4E6" stroke="#FB7185" stroke-width="3"/><text x="90" y="70" text-anchor="middle" font-size="52">🍳</text></svg>`
+      };
+      return svgs[key] || svgs.delivery;
+    }
+
+    /* ============================================================
+       7. CRISP INLINE SVG WORLD FLAGS LIBRARY (CONFUSING FLAGS!)
+       ============================================================ */
+    function getFlagSVG(code) {
+      const f = {
+        ID: `<rect width="120" height="40" fill="#CE1126"/><rect y="40" width="120" height="40" fill="#FFFFFF"/>`,
+        MC: `<rect width="120" height="40" fill="#CE1126"/><rect y="40" width="120" height="40" fill="#FFFFFF"/><rect x="108" width="12" height="80" fill="rgba(0,0,0,0.03)"/>`,
+        PL: `<rect width="120" height="40" fill="#FFFFFF"/><rect y="40" width="120" height="40" fill="#DC143C"/>`,
+        RO: `<rect width="40" height="80" fill="#002B7F"/><rect x="40" width="40" height="80" fill="#FCD116"/><rect x="80" width="40" height="80" fill="#CE1126"/>`,
+        TD: `<rect width="40" height="80" fill="#002664"/><rect x="40" width="40" height="80" fill="#FECB00"/><rect x="80" width="40" height="80" fill="#C60C30"/>`,
+        IE: `<rect width="40" height="80" fill="#169B62"/><rect x="40" width="40" height="80" fill="#FFFFFF"/><rect x="80" width="40" height="80" fill="#FF883E"/>`,
+        CI: `<rect width="40" height="80" fill="#F77F00"/><rect x="40" width="40" height="80" fill="#FFFFFF"/><rect x="80" width="40" height="80" fill="#009E60"/>`,
+        AU: `<rect width="120" height="80" fill="#00008B"/><rect width="54" height="38" fill="#012169"/><path d="M0,0 L54,38 M54,0 L0,38" stroke="#FFF" stroke-width="6"/><path d="M27,0 V38 M0,19 H54" stroke="#FFF" stroke-width="10"/><path d="M27,0 V38 M0,19 H54" stroke="#C8102E" stroke-width="6"/><circle cx="27" cy="58" r="6" fill="#FFF"/><circle cx="88" cy="20" r="3" fill="#FFF"/><circle cx="102" cy="36" r="3" fill="#FFF"/><circle cx="88" cy="60" r="3" fill="#FFF"/><circle cx="76" cy="40" r="3" fill="#FFF"/><circle cx="94" cy="46" r="2" fill="#FFF"/>`,
+        NZ: `<rect width="120" height="80" fill="#00247D"/><rect width="54" height="38" fill="#012169"/><path d="M0,0 L54,38 M54,0 L0,38" stroke="#FFF" stroke-width="6"/><path d="M27,0 V38 M0,19 H54" stroke="#FFF" stroke-width="10"/><path d="M27,0 V38 M0,19 H54" stroke="#CC142B" stroke-width="6"/><circle cx="90" cy="20" r="4" fill="#CC142B" stroke="#FFF" stroke-width="1.5"/><circle cx="104" cy="36" r="4" fill="#CC142B" stroke="#FFF" stroke-width="1.5"/><circle cx="90" cy="60" r="4.5" fill="#CC142B" stroke="#FFF" stroke-width="1.5"/><circle cx="78" cy="38" r="3.5" fill="#CC142B" stroke="#FFF" stroke-width="1.5"/>`,
+        NL: `<rect width="120" height="27" fill="#AE1C28"/><rect y="27" width="120" height="26" fill="#FFFFFF"/><rect y="53" width="120" height="27" fill="#21468B"/>`,
+        LU: `<rect width="120" height="27" fill="#EF3340"/><rect y="27" width="120" height="26" fill="#FFFFFF"/><rect y="53" width="120" height="27" fill="#00A1DE"/>`,
+        RU: `<rect width="120" height="27" fill="#FFFFFF"/><rect y="27" width="120" height="26" fill="#0039A6"/><rect y="53" width="120" height="27" fill="#D52B1E"/>`,
+        FR: `<rect width="40" height="80" fill="#002395"/><rect x="40" width="40" height="80" fill="#FFFFFF"/><rect x="80" width="40" height="80" fill="#ED2939"/>`,
+        JP: `<rect width="120" height="80" fill="#FFFFFF"/><circle cx="60" cy="40" r="22" fill="#BC002D"/>`,
+        BD: `<rect width="120" height="80" fill="#006A4E"/><circle cx="54" cy="40" r="22" fill="#F42A41"/>`,
+        PW: `<rect width="120" height="80" fill="#4AADD6"/><circle cx="52" cy="40" r="22" fill="#FFDE00"/>`,
+        NO: `<rect width="120" height="80" fill="#BA0C2F"/><rect x="32" width="20" height="80" fill="#FFF"/><rect y="30" width="120" height="20" fill="#FFF"/><rect x="37" width="10" height="80" fill="#00205B"/><rect y="35" width="120" height="10" fill="#00205B"/>`,
+        IS: `<rect width="120" height="80" fill="#02529C"/><rect x="32" width="20" height="80" fill="#FFF"/><rect y="30" width="120" height="20" fill="#FFF"/><rect x="37" width="10" height="80" fill="#DC1E35"/><rect y="35" width="120" height="10" fill="#DC1E35"/>`,
+        SE: `<rect width="120" height="80" fill="#006AA7"/><rect x="34" width="16" height="80" fill="#FECC00"/><rect y="32" width="120" height="16" fill="#FECC00"/>`,
+        DK: `<rect width="120" height="80" fill="#C60C30"/><rect x="34" width="14" height="80" fill="#FFF"/><rect y="33" width="120" height="14" fill="#FFF"/>`,
+        FI: `<rect width="120" height="80" fill="#FFFFFF"/><rect x="34" width="18" height="80" fill="#003580"/><rect y="31" width="120" height="18" fill="#003580"/>`,
+        BE: `<rect width="40" height="80" fill="#000000"/><rect x="40" width="40" height="80" fill="#FDDA24"/><rect x="80" width="40" height="80" fill="#EF3340"/>`,
+        DE: `<rect width="120" height="27" fill="#000000"/><rect y="27" width="120" height="26" fill="#DD0000"/><rect y="53" width="120" height="27" fill="#FFCE00"/>`,
+        ML: `<rect width="40" height="80" fill="#14B53A"/><rect x="40" width="40" height="80" fill="#FCD116"/><rect x="80" width="40" height="80" fill="#CE1126"/>`,
+        GN: `<rect width="40" height="80" fill="#CE1126"/><rect x="40" width="40" height="80" fill="#FCD116"/><rect x="80" width="40" height="80" fill="#009460"/>`,
+        US: `<rect width="120" height="80" fill="#B22234"/>${[1,3,5,7,9,11].map(i=>`<rect y="${i*6.15}" width="120" height="6.15" fill="#FFF"/>`).join('')}<rect width="52" height="43" fill="#3C3B6E"/><text x="26" y="28" text-anchor="middle" fill="#FFF" font-size="14">★★★</text>`,
+        MY: `<rect width="120" height="80" fill="#CC0001"/>${[1,3,5,7,9,11].map(i=>`<rect y="${i*6.15}" width="120" height="6.15" fill="#FFF"/>`).join('')}<rect width="56" height="43" fill="#010066"/><circle cx="24" cy="21" r="11" fill="#FFCC00"/><circle cx="28" cy="21" r="9" fill="#010066"/><circle cx="38" cy="21" r="5" fill="#FFCC00"/>`,
+        LR: `<rect width="120" height="80" fill="#BF0A30"/>${[1,3,5,7,9].map(i=>`<rect y="${i*7.3}" width="120" height="7.3" fill="#FFF"/>`).join('')}<rect width="44" height="44" fill="#002868"/><text x="22" y="30" text-anchor="middle" fill="#FFF" font-size="22">★</text>`,
+        IT: `<rect width="40" height="80" fill="#009246"/><rect x="40" width="40" height="80" fill="#FFFFFF"/><rect x="80" width="40" height="80" fill="#CE2B37"/>`,
+        MX: `<rect width="40" height="80" fill="#006847"/><rect x="40" width="40" height="80" fill="#FFFFFF"/><rect x="80" width="40" height="80" fill="#CE1126"/><circle cx="60" cy="40" r="10" fill="#8B5A2B"/>`,
+        HU: `<rect width="120" height="27" fill="#CE2939"/><rect y="27" width="120" height="26" fill="#FFFFFF"/><rect y="53" width="120" height="27" fill="#477050"/>`,
+        CO: `<rect width="120" height="40" fill="#FCD116"/><rect y="40" width="120" height="20" fill="#003893"/><rect y="60" width="120" height="20" fill="#CE1126"/>`,
+        VE: `<rect width="120" height="27" fill="#FCD116"/><rect y="27" width="120" height="26" fill="#00247D"/><rect y="53" width="120" height="27" fill="#CF142B"/><text x="60" y="45" text-anchor="middle" fill="#FFF" font-size="10">★★★★★</text>`,
+        TR: `<rect width="120" height="80" fill="#E30A17"/><circle cx="50" cy="40" r="18" fill="#FFF"/><circle cx="55" cy="40" r="14" fill="#E30A17"/><text x="74" y="46" fill="#FFF" font-size="16">★</text>`,
+        TN: `<rect width="120" height="80" fill="#E70013"/><circle cx="60" cy="40" r="20" fill="#FFF"/><circle cx="62" cy="40" r="12" fill="#E70013"/><circle cx="65" cy="40" r="9.5" fill="#FFF"/><text x="64" y="44" fill="#E70013" font-size="11">★</text>`,
+        IN: `<rect width="120" height="27" fill="#FF9933"/><rect y="27" width="120" height="26" fill="#FFFFFF"/><rect y="53" width="120" height="27" fill="#138808"/><circle cx="60" cy="40" r="9" fill="none" stroke="#000080" stroke-width="2"/>`,
+        NE: `<rect width="120" height="27" fill="#E05206"/><rect y="27" width="120" height="26" fill="#FFFFFF"/><rect y="53" width="120" height="27" fill="#0DB02B"/><circle cx="60" cy="40" r="9" fill="#E05206"/>`,
+        SN: `<rect width="40" height="80" fill="#00853F"/><rect x="40" width="40" height="80" fill="#FDEF42"/><rect x="80" width="40" height="80" fill="#E31B23"/><text x="60" y="47" text-anchor="middle" fill="#00853F" font-size="20">★</text>`,
+        CM: `<rect width="40" height="80" fill="#007A5E"/><rect x="40" width="40" height="80" fill="#CE1126"/><rect x="80" width="40" height="80" fill="#FCD116"/><text x="60" y="47" text-anchor="middle" fill="#FCD116" font-size="20">★</text>`,
+        CH: `<rect width="120" height="80" fill="#D52B1E"/><rect x="52" y="18" width="16" height="44" fill="#FFF"/><rect x="38" y="32" width="44" height="16" fill="#FFF"/>`,
+        TO: `<rect width="120" height="80" fill="#C10000"/><rect width="50" height="40" fill="#FFF"/><rect x="21" y="8" width="8" height="24" fill="#C10000"/><rect x="13" y="16" width="24" height="8" fill="#C10000"/>`,
+        KR: `<rect width="120" height="80" fill="#FFFFFF"/><circle cx="60" cy="40" r="18" fill="#C60C30"/><path d="M42,40 A18,18 0 0,0 78,40 A9,9 0 0,1 60,40 A9,9 0 0,0 42,40 Z" fill="#003478"/><rect x="22" y="16" width="14" height="3" fill="#000" transform="rotate(-35 29 17)"/><rect x="84" y="16" width="14" height="3" fill="#000" transform="rotate(35 91 17)"/><rect x="22" y="60" width="14" height="3" fill="#000" transform="rotate(35 29 61)"/><rect x="84" y="60" width="14" height="3" fill="#000" transform="rotate(-35 91 61)"/>`
+      };
+      return `<svg viewBox="0 0 120 80" class="w-full h-full rounded-xl shadow-md border-2 border-white">${f[code] || f.JP}</svg>`;
+    }
+
+    /* ============================================================
+       8. CUSTOM INLINE SVG CURRENCY BANKNOTE & COIN LIBRARY
+       ============================================================ */
+    function getBanknoteSVG(symbol, amount, bg1, bg2, motif, subtext = '') {
+      return `
+        <svg viewBox="0 0 220 116" class="w-56 sm:w-64 h-30 mx-auto drop-shadow-md">
+          <defs>
+            <linearGradient id="bn_${symbol.replace(/[^a-zA-Z]/g,'')}${amount}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${bg1}"/>
+              <stop offset="100%" stop-color="${bg2}"/>
+            </linearGradient>
+          </defs>
+          <rect x="4" y="4" width="212" height="108" rx="14" fill="url(#bn_${symbol.replace(/[^a-zA-Z]/g,'')}${amount})" stroke="#FFFFFF" stroke-width="4"/>
+          <rect x="12" y="12" width="196" height="92" rx="9" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="2" stroke-dasharray="5 3"/>
+          <text x="24" y="38" fill="#FFF" font-family="Fredoka" font-weight="700" font-size="22">${symbol}</text>
+          <text x="196" y="96" text-anchor="end" fill="#FFF" font-family="Fredoka" font-weight="700" font-size="20">${amount}</text>
+          <circle cx="110" cy="58" r="28" fill="rgba(255,255,255,0.28)"/>
+          <text x="110" y="68" text-anchor="middle" font-size="32">${motif}</text>
+          <text x="110" y="100" text-anchor="middle" fill="rgba(255,255,255,0.9)" font-family="Quicksand" font-weight="700" font-size="10">${subtext}</text>
+        </svg>
+      `;
+    }
+
+    /* ============================================================
+       ZONE 1: PICTURE PHONICS & VOCAB BOUTIQUE (16 QUESTIONS)
+       ============================================================ */
+    const Z1_ITEMS = [
+      { img: 'delivery', q: 'Which Key Word means bringing boxes or newspapers to homes and stores?', ans: 'delivery', opts: ['delivery', 'factory', 'service', 'count'], word: 'delivery' },
+      { img: 'factory', q: 'Where are goods and toys made by machines and workers?', ans: 'factory', opts: ['factory', 'neighborhood', 'ship', 'store'], word: 'factory' },
+      { img: 'service', q: 'Cutting hair is work someone does for money. It is a...', ans: 'service', opts: ['service', 'delivery', 'store', 'earn'], word: 'service' },
+      { img: 'worker', q: 'A _____ at the restaurant makes delicious breakfast.', ans: 'worker', opts: ['worker', 'ship', 'count', 'bring'], word: 'worker' },
+      { img: 'ship', q: 'Containers travel across the ocean on a huge cargo _____.', ans: 'ship', opts: ['ship', 'store', 'service', 'earn'], word: 'ship' },
+      { img: 'count', q: 'I _____ my coins to see how much money I have.', ans: 'count', opts: ['count', 'bring', 'earn', 'delivery'], word: 'count' },
+      { img: 'bring', q: 'I _____ my pink backpack to school every day.', ans: 'bring', opts: ['bring', 'earn', 'count', 'ship'], word: 'bring' },
+      { img: 'earn', q: 'The boy works hard to _____ money.', ans: 'earn', opts: ['earn', 'store', 'factory', 'service'], word: 'earn' },
+      { img: 'store', q: 'We go to the _____ to buy milk, shoes, and treats.', ans: 'store', opts: ['store', 'ship', 'worker', 'count'], word: 'store' },
+      { img: 'neighborhood', q: 'Trucks deliver goods to homes in our _____.', ans: 'neighborhood', opts: ['neighborhood', 'factory', 'service', 'earn'], word: 'neighborhood' },
+      { img: 'pie', q: 'Long "i" Phonics! Which spelling matches this picture?', ans: 'pie (ie)', opts: ['pie (ie)', 'pigh (igh)', 'py (y)', 'pee (ee)'], word: 'pie' },
+      { img: 'tie', q: 'Long "i" Phonics! Choose the right spelling for this picture:', ans: 'tie (ie)', opts: ['tie (ie)', 'tigh (igh)', 'ty (y)', 'tea (ea)'], word: 'tie' },
+      { img: 'night', q: 'Long "i" Phonics! Stars shine bright at _____!', ans: 'night (igh)', opts: ['night (igh)', 'nie (ie)', 'ny (y)', 'neet (ee)'], word: 'night' },
+      { img: 'light', q: 'Long "i" Phonics! Turn on the bright _____!', ans: 'light (igh)', opts: ['light (igh)', 'lie (ie)', 'ly (y)', 'late (a_e)'], word: 'light' },
+      { img: 'fly', q: 'Long "i" Phonics! Butterflies _____ high in the sky!', ans: 'fly (y)', opts: ['fly (y)', 'fligh (igh)', 'flie (ie)', 'flee (ee)'], word: 'fly' },
+      { img: 'fry', q: 'Long "i" Phonics! Let\'s _____ an egg in the pan!', ans: 'fry (y)', opts: ['fry (y)', 'frigh (igh)', 'frie (ie)', 'free (ee)'], word: 'fry' }
+    ];
+
+    let z1List = [];
+    function startZ1() {
+      z1List = shuffle(Z1_ITEMS);
+      STATE.totalRounds = z1List.length;
+      currentAdvanceFn = renderZ1;
+      renderZ1();
+    }
+
+    function renderZ1() {
+      if (STATE.roundIdx >= z1List.length) return openChampionsModal(false);
+      const item = z1List[STATE.roundIdx];
+      STATE.locked = false;
+      updateZoneProgress(`Picture Quiz ${STATE.roundIdx + 1} / ${z1List.length}`);
+      const stage = document.getElementById('game-stage');
+      stage.innerHTML = `
+        <div class="flex flex-col items-center justify-between h-full gap-4 pop-in">
+          <div class="w-full flex flex-col items-center">
+            <div class="mb-2">${getVocabSVG(item.img)}</div>
+            <button onclick="AudioEngine.speak('${item.word}')" class="candy-btn px-4 py-1.5 rounded-full bg-pink-100 border border-pink-300 text-pink-700 font-bold text-xs mb-2">
+              🔊 Listen to Word
+            </button>
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-purple-900 text-center max-w-2xl">${item.q}</h3>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full max-w-xl">
+            ${shuffle(item.opts).map(o => `
+              <button onclick="checkZ1('${o.replace(/'/g,"\\'")}')" class="candy-btn py-4 px-5 rounded-2xl bg-white border-2 border-pink-200 hover:border-pink-400 font-display font-bold text-lg text-purple-900">
+                ${o}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function checkZ1(choice) {
+      if (STATE.locked) return;
+      const item = z1List[STATE.roundIdx];
+      if (choice === item.ans) {
+        STATE.locked = true;
+        AudioEngine.correct();
+        awardStarToCurrent('vocab', 1);
+        showToast(`🌟 Great job, ${getActiveStudent().name}! +1 Star!`, 'success');
+        setTimeout(() => advanceAfterAnswer(renderZ1), 1000);
+      } else {
+        AudioEngine.wrong();
+        document.getElementById('game-stage').classList.add('gentle-shake');
+        setTimeout(() => document.getElementById('game-stage').classList.remove('gentle-shake'), 420);
+        showToast('💖 Try again! You can do it!', 'error');
+      }
+    }
+
+    /* ============================================================
+       ZONE 2: CONFUSING WORLD FLAGS ARENA (18 SVG FLAG PUZZLES!)
+       ============================================================ */
+    const Z2_FLAGS = [
+      { mode: 'pickFlag', country: 'Indonesia 🇮🇩', clue: 'Red on TOP, White on BOTTOM! (Watch out for Poland!)', ans: 'ID', opts: ['ID', 'PL', 'JP', 'SG'], tip: 'Indonesia has Red on top & White on bottom; Poland is flipped (White on top)!' },
+      { mode: 'pickCountry', flag: 'PL', ans: 'Poland', opts: ['Poland', 'Indonesia', 'Monaco', 'Japan'], tip: 'Poland has WHITE on top and RED on bottom — opposite of Indonesia & Monaco!' },
+      { mode: 'pickFlag', country: 'Ireland 🍀', clue: 'Green on the LEFT, Orange on the RIGHT! (Watch out for Ivory Coast!)', ans: 'IE', opts: ['IE', 'CI', 'IT', 'IN'], tip: 'Ireland starts with GREEN on the left; Ivory Coast starts with ORANGE on the left!' },
+      { mode: 'pickCountry', flag: 'CI', ans: "Côte d'Ivoire (Ivory Coast)", opts: ["Côte d'Ivoire (Ivory Coast)", 'Ireland', 'Italy', 'India'], tip: 'Orange-White-Green is Ivory Coast! Ireland is Green-White-Orange.' },
+      { mode: 'pickCountry', flag: 'NZ', ans: 'New Zealand', opts: ['New Zealand', 'Australia', 'United Kingdom', 'Fiji'], tip: 'New Zealand has 4 RED stars with white borders; Australia has 6 WHITE stars!' },
+      { mode: 'pickFlag', country: 'Australia 🦘', clue: 'Look for 6 WHITE stars including a big star under the Union Jack!', ans: 'AU', opts: ['AU', 'NZ', 'US', 'MY'], tip: 'Australia has 6 white stars, while New Zealand has 4 red stars!' },
+      { mode: 'pickFlag', country: 'Luxembourg', clue: 'Horizontal stripes with SKY BLUE on the bottom (lighter than Netherlands!)', ans: 'LU', opts: ['LU', 'NL', 'RU', 'FR'], tip: 'Luxembourg uses bright SKY BLUE on the bottom; Netherlands uses dark navy blue!' },
+      { mode: 'pickCountry', flag: 'RU', ans: 'Russia', opts: ['Russia', 'Netherlands', 'Luxembourg', 'France'], tip: 'Russia is White-Blue-Red from top to bottom!' },
+      { mode: 'pickCountry', flag: 'BD', ans: 'Bangladesh', opts: ['Bangladesh', 'Japan', 'Palau', 'Niger'], tip: 'Bangladesh has a red sun on dark GREEN (just like Japan\'s circle, but on green!).' },
+      { mode: 'pickFlag', country: 'Palau 🏝️', clue: 'A golden full moon on a bright sky-blue ocean!', ans: 'PW', opts: ['PW', 'JP', 'BD', 'SE'], tip: 'Palau has a yellow disc on sky blue — a sunny twin to Japan & Bangladesh!' },
+      { mode: 'pickCountry', flag: 'IS', ans: 'Iceland', opts: ['Iceland', 'Norway', 'Denmark', 'Finland'], tip: 'Iceland is BLUE with a RED cross; Norway is RED with a BLUE cross!' },
+      { mode: 'pickFlag', country: 'Norway', clue: 'RED background with a dark BLUE cross outlined in white!', ans: 'NO', opts: ['NO', 'IS', 'DK', 'SE'], tip: 'Norway (red background) and Iceland (blue background) are exact color opposites!' },
+      { mode: 'pickCountry', flag: 'BE', ans: 'Belgium', opts: ['Belgium', 'Germany', 'Romania', 'Chad'], tip: 'Belgium has VERTICAL stripes (Black-Yellow-Red); Germany has HORIZONTAL stripes!' },
+      { mode: 'pickFlag', country: 'Malaysia 🌺', clue: 'Red & white stripes like the USA, but with a yellow CRESCENT & star!', ans: 'MY', opts: ['MY', 'US', 'LR', 'TR'], tip: 'Malaysia has a yellow crescent & 14-point star; Liberia has 1 white star; USA has 50!' },
+      { mode: 'pickCountry', flag: 'TN', ans: 'Tunisia', opts: ['Tunisia', 'Turkey', 'Malaysia', 'Switzerland'], tip: 'Tunisia puts its red crescent & star inside a WHITE circle; Turkey\'s is white directly on red!' },
+      { mode: 'pickFlag', country: 'India 🪷', clue: 'Saffron-White-Green with a blue 24-spoke wheel in the center!', ans: 'IN', opts: ['IN', 'NE', 'IE', 'HU'], tip: 'India has the blue Ashoka wheel; Niger has a solid orange circle!' },
+      { mode: 'pickCountry', flag: 'CM', ans: 'Cameroon', opts: ['Cameroon', 'Senegal', 'Mali', 'Guinea'], tip: 'Cameroon has a YELLOW star on RED in the middle; Senegal has a GREEN star on YELLOW!' },
+      { mode: 'pickCountry', flag: 'TO', ans: 'Tonga', opts: ['Tonga', 'Switzerland', 'Denmark', 'Turkey'], tip: 'Tonga puts a small RED cross in a white corner; Switzerland has a big WHITE cross in the center!' }
+    ];
+
+    let z2List = [];
+    function startZ2() {
+      z2List = shuffle(Z2_FLAGS);
+      STATE.totalRounds = z2List.length;
+      currentAdvanceFn = renderZ2;
+      renderZ2();
+    }
+
+    function renderZ2() {
+      if (STATE.roundIdx >= z2List.length) return openChampionsModal(false);
+      const q = z2List[STATE.roundIdx];
+      STATE.locked = false;
+      updateZoneProgress(`Confusing Flag ${STATE.roundIdx + 1} / ${z2List.length}`);
+      const stage = document.getElementById('game-stage');
+
+      if (q.mode === 'pickFlag') {
+        stage.innerHTML = `
+          <div class="flex flex-col items-center justify-between h-full gap-4 pop-in">
+            <div class="text-center">
+              <span class="px-3 py-1 rounded-full bg-purple-100 text-purple-700 text-xs font-bold uppercase">Spot the REAL Flag!</span>
+              <h3 class="font-display font-bold text-2xl sm:text-3xl text-purple-900 mt-1">${q.country}</h3>
+              <p class="text-xs sm:text-sm font-semibold text-pink-600 mt-1">${q.clue}</p>
+            </div>
+            <div class="grid grid-cols-2 gap-4 w-full max-w-lg">
+              ${shuffle(q.opts).map(code => `
+                <button onclick="checkZ2('${code}')" class="candy-btn p-3 rounded-3xl bg-white border-2 border-pink-200 hover:border-purple-400 flex flex-col items-center">
+                  <div class="w-32 sm:w-40 h-22 sm:h-26">${getFlagSVG(code)}</div>
+                </button>
+              `).join('')}
+            </div>
+            <div id="z2-tip" class="min-h-[36px] text-center text-xs sm:text-sm font-bold text-purple-700"></div>
+          </div>
+        `;
+      } else {
+        stage.innerHTML = `
+          <div class="flex flex-col items-center justify-between h-full gap-4 pop-in">
+            <div class="text-center">
+              <span class="px-3 py-1 rounded-full bg-pink-100 text-pink-700 text-xs font-bold uppercase">Which Country Is This?</span>
+              <div class="w-48 sm:w-56 h-32 sm:h-36 mx-auto mt-3">${getFlagSVG(q.flag)}</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full max-w-xl">
+              ${shuffle(q.opts).map(name => `
+                <button onclick="checkZ2('${name.replace(/'/g,"\\'")}')" class="candy-btn py-3.5 px-4 rounded-2xl bg-white border-2 border-purple-200 hover:border-pink-400 font-display font-bold text-lg text-purple-900">
+                  ${name}
+                </button>
+              `).join('')}
+            </div>
+            <div id="z2-tip" class="min-h-[36px] text-center text-xs sm:text-sm font-bold text-purple-700"></div>
+          </div>
+        `;
+      }
+    }
+
+    function checkZ2(choice) {
+      if (STATE.locked) return;
+      const q = z2List[STATE.roundIdx];
+      if (choice === q.ans) {
+        STATE.locked = true;
+        AudioEngine.correct();
+        awardStarToCurrent('flags', 1);
+        document.getElementById('z2-tip').innerHTML = `<span class="px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-800">💡 Why It's Tricky: ${q.tip}</span>`;
+        showToast(`🚩 Flag Genius, ${getActiveStudent().name}! +1 Star!`, 'success');
+        setTimeout(() => advanceAfterAnswer(renderZ2), 2000);
+      } else {
+        AudioEngine.wrong();
+        showToast('🤭 Tricky twin flag! Try another one!', 'error');
+      }
+    }
+
+    /* ============================================================
+       ZONE 3: CONFUSING WORLD CURRENCIES VAULT (16 PICTURE QUIZZES)
+       ============================================================ */
+    const Z3_CURRENCIES = [
+      { sym: '¥', amt: '1000', c1: '#38BDF8', c2: '#0284C7', motif: '🗻', sub: 'TOKYO • JPY', q: 'Both Japan & China use the "¥" symbol! Which currency is this ¥1,000 bill with Mt. Fuji?', ans: 'Japanese Yen (JPY)', opts: ['Japanese Yen (JPY)', 'Chinese Yuan (CNY)', 'Korean Won (KRW)', 'Thai Baht (THB)'], tip: 'Japan uses Yen (¥ JPY) and China uses Yuan/Renminbi (¥ CNY) — same symbol, different money!' },
+      { sym: '¥', amt: '100', c1: '#FB7185', c2: '#E11D48', motif: '🐼', sub: 'BEIJING • CNY', q: 'This red ¥100 bill is from China! What is China\'s currency called?', ans: 'Chinese Yuan (CNY)', opts: ['Chinese Yuan (CNY)', 'Japanese Yen (JPY)', 'Hong Kong Dollar', 'Taiwan Dollar'], tip: 'China\'s currency is the Yuan (Renminbi), also written with ¥!' },
+      { sym: '£', amt: '20', c1: '#A855F7', c2: '#7E22CE', motif: '👑', sub: 'LONDON • GBP', q: 'CLASSIC TRAP! London is in Europe, so does the UK use the Euro?', ans: 'No! UK uses British Pound (£)', opts: ['No! UK uses British Pound (£)', 'Yes! UK uses the Euro (€)', 'UK uses the US Dollar ($)', 'UK uses the Swiss Franc'], tip: 'The UK has NEVER used the Euro — it uses the British Pound Sterling (£ GBP)!' },
+      { sym: '€', amt: '50', c1: '#F59E0B', c2: '#D97706', motif: '🏛️', sub: 'FRANCE / GERMANY / ITALY', q: 'Which famous currency is shared by France, Germany, Italy, and Spain?', ans: 'Euro (€ EUR)', opts: ['Euro (€ EUR)', 'British Pound (£)', 'Swiss Franc (CHF)', 'Swedish Krona (SEK)'], tip: 'Over 20 European countries share the Euro (€), but UK & Switzerland do NOT!' },
+      { sym: '₹', amt: '500', c1: '#10B981', c2: '#047857', motif: '🪷', sub: 'NEW DELHI • INR', q: 'Rupee vs Rupiah vs Ruble! Which country uses the RUPEE (₹)?', ans: 'India (Indian Rupee)', opts: ['India (Indian Rupee)', 'Indonesia (Rupiah)', 'Russia (Ruble)', 'Malaysia (Ringgit)'], tip: 'India = Rupee (₹), Indonesia = Rupiah (Rp), Russia = Ruble (₽)!' },
+      { sym: 'Rp', amt: '50,000', c1: '#0EA5E9', c2: '#0369A1', motif: '🌺', sub: 'BALI / JAKARTA • IDR', q: 'Don\'t mix it up with India\'s Rupee! What currency is used in Indonesia?', ans: 'Indonesian Rupiah (Rp)', opts: ['Indonesian Rupiah (Rp)', 'Indian Rupee (₹)', 'Malaysian Ringgit (RM)', 'Thai Baht (฿)'], tip: 'Indonesia uses the Rupiah (Rp), while India uses the Rupee (₹)!' },
+      { sym: '₩', amt: '10,000', c1: '#22C55E', c2: '#15803D', motif: '🏯', sub: 'SEOUL • KRW', q: 'Look at the "₩" symbol! Which country uses the WON?', ans: 'South Korea (KRW)', opts: ['South Korea (KRW)', 'Thailand (Baht)', 'Vietnam (Dong)', 'Japan (Yen)'], tip: 'South Korea uses the Won (₩ KRW)!' },
+      { sym: '฿', amt: '100', c1: '#F43F5E', c2: '#BE123C', motif: '🐘', sub: 'BANGKOK • THB', q: 'Look at the "฿" symbol! Which country uses the BAHT?', ans: 'Thailand (THB)', opts: ['Thailand (THB)', 'South Korea (Won)', 'Philippines (Peso)', 'Malaysia (Ringgit)'], tip: 'Thailand uses the Baht (฿ THB)!' },
+      { sym: 'CHF', amt: '50', c1: '#34D399', c2: '#059669', motif: '🏔️', sub: 'SWITZERLAND', q: 'EUROPE TRAP! Switzerland is right in the middle of Europe, but what money does it use?', ans: 'Swiss Franc (CHF)', opts: ['Swiss Franc (CHF)', 'Euro (€ EUR)', 'British Pound (£)', 'German Mark'], tip: 'Switzerland is NOT in the Eurozone — it uses the Swiss Franc (CHF)!' },
+      { sym: '₱', amt: '500', c1: '#FBBF24', c2: '#D97706', motif: '🌴', sub: 'MANILA • PHP', q: 'Both Mexico and the Philippines use "Peso"! Which country uses this "₱" symbol?', ans: 'Philippines (Philippine Peso)', opts: ['Philippines (Philippine Peso)', 'Mexico (MX$)', 'Brazil (Real)', 'Spain (Euro)'], tip: 'The Philippines uses ₱ (PHP), while Mexico uses MX$ or $!' },
+      { sym: 'A$', amt: '20', c1: '#FB923C', c2: '#EA580C', motif: '🦘', sub: 'SYDNEY • AUD', q: 'Many countries use "Dollars"! Which country uses colorful plastic A$ bills with kangaroos?', ans: 'Australia (AUD)', opts: ['Australia (AUD)', 'United States (USD)', 'Canada (CAD)', 'Singapore (SGD)'], tip: 'Australia (A$), Canada (C$), Singapore (S$), and USA (US$) all have their own Dollars!' },
+      { sym: 'RM', amt: '50', c1: '#14B8A6', c2: '#0F766E', motif: '🏙️', sub: 'KUALA LUMPUR • MYR', q: 'Which Southeast Asian country uses the RINGGIT (RM)?', ans: 'Malaysia (MYR)', opts: ['Malaysia (MYR)', 'Indonesia (Rupiah)', 'Singapore (Dollar)', 'Thailand (Baht)'], tip: 'Malaysia uses the Ringgit (RM MYR)!' },
+      { sym: '10¢', amt: 'DIME', c1: '#94A3B8', c2: '#64748B', motif: '🪙', sub: 'US COIN TRAP!', q: 'Reach Higher Coin Trap! Which US coin is SMALLER than a nickel (5¢) but worth MORE?', ans: 'Dime (10¢)', opts: ['Dime (10¢)', 'Penny (1¢)', 'Nickel (5¢)', 'Quarter (25¢)'], tip: 'A Dime is tiny, yet it is worth 10 cents — double a Nickel (5¢)!' },
+      { sym: '25¢', amt: 'MATH', c1: '#F59E0B', c2: '#B45309', motif: '🧮', sub: '1 QUARTER + 2 DIMES + 1 NICKEL', q: 'Coin Math! 1 Quarter (25¢) + 2 Dimes (20¢) + 1 Nickel (5¢) = ?', ans: '50¢ (Fifty Cents)', opts: ['50¢ (Fifty Cents)', '45¢ (Forty-Five Cents)', '60¢ (Sixty Cents)', '35¢ (Thirty-Five Cents)'], tip: '25¢ + 10¢ + 10¢ + 5¢ = 50¢!' },
+      { sym: 'SEK', amt: '100', c1: '#60A5FA', c2: '#2563EB', motif: '❄️', sub: 'STOCKHOLM • SWEDEN', q: 'NORDIC TRAP! Sweden is in the EU, but does NOT use the Euro. What does Sweden use?', ans: 'Swedish Krona (SEK)', opts: ['Swedish Krona (SEK)', 'Euro (€ EUR)', 'British Pound (£)', 'US Dollar ($)'], tip: 'Sweden uses the Krona (SEK) and Norway uses the Krone (NOK)!' },
+      { sym: 'R$', amt: '50', c1: '#FACC15', c2: '#CA8A04', motif: '🦜', sub: 'RIO • BRAZIL', q: 'Which South American country uses the REAL (R$)?', ans: 'Brazil (BRL)', opts: ['Brazil (BRL)', 'Mexico (Peso)', 'South Africa (Rand)', 'Saudi Arabia (Riyal)'], tip: 'Brazil uses the Real (R$), South Africa uses the Rand (R), and Saudi Arabia uses the Riyal!' }
+    ];
+
+    let z3List = [];
+    function startZ3() {
+      z3List = shuffle(Z3_CURRENCIES);
+      STATE.totalRounds = z3List.length;
+      currentAdvanceFn = renderZ3;
+      renderZ3();
+    }
+
+    function renderZ3() {
+      if (STATE.roundIdx >= z3List.length) return openChampionsModal(false);
+      const q = z3List[STATE.roundIdx];
+      STATE.locked = false;
+      updateZoneProgress(`Currency Puzzle ${STATE.roundIdx + 1} / ${z3List.length}`);
+      const stage = document.getElementById('game-stage');
+      stage.innerHTML = `
+        <div class="flex flex-col items-center justify-between h-full gap-3 pop-in">
+          <div class="w-full flex flex-col items-center">
+            <div class="mb-2">${getBanknoteSVG(q.sym, q.amt, q.c1, q.c2, q.motif, q.sub)}</div>
+            <h3 class="font-display font-bold text-lg sm:text-2xl text-purple-900 text-center max-w-2xl">${q.q}</h3>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full max-w-xl">
+            ${shuffle(q.opts).map(o => `
+              <button onclick="checkZ3('${o.replace(/'/g,"\\'")}')" class="candy-btn py-3.5 px-4 rounded-2xl bg-white border-2 border-amber-200 hover:border-pink-400 font-display font-bold text-base sm:text-lg text-purple-900">
+                ${o}
+              </button>
+            `).join('')}
+          </div>
+          <div id="z3-tip" class="min-h-[34px] text-center text-xs sm:text-sm font-bold text-purple-700"></div>
+        </div>
+      `;
+    }
+
+    function checkZ3(choice) {
+      if (STATE.locked) return;
+      const q = z3List[STATE.roundIdx];
+      if (choice === q.ans) {
+        STATE.locked = true;
+        AudioEngine.correct();
+        awardStarToCurrent('currency', 1);
+        document.getElementById('z3-tip').innerHTML = `<span class="px-3 py-1.5 rounded-xl bg-amber-100 text-amber-900">💎 Currency Secret: ${q.tip}</span>`;
+        showToast(`💎 Currency Star, ${getActiveStudent().name}! +1 Star!`, 'success');
+        setTimeout(() => advanceAfterAnswer(renderZ3), 2100);
+      } else {
+        AudioEngine.wrong();
+        showToast('💰 Not quite! Check the symbol & clue!', 'error');
+      }
+    }
+
+    /* ============================================================
+       ZONE 4: PRONUNCIATION STAR STUDIO (SPEAK-TO-CHECK!)
+       ============================================================ */
+    const Z4_WORDS = [
+      { text: 'delivery', img: 'delivery' }, { text: 'neighborhood', img: 'neighborhood' },
+      { text: 'factory', img: 'factory' },   { text: 'service', img: 'service' },
+      { text: 'worker', img: 'worker' },     { text: 'bright', img: 'light' },
+      { text: 'night', img: 'night' },       { text: 'fly', img: 'fly' },
+      { text: 'pie', img: 'pie' },           { text: 'count', img: 'count' },
+      { text: 'backpack', img: 'bring' },    { text: 'store', img: 'store' }
+    ];
+
+    const Z4_SENTENCES = [
+      { text: 'Trucks on roads carry loads.', img: 'delivery' },
+      { text: 'Containers wait at number eight.', img: 'ship' },
+      { text: 'A new day is on its way.', img: 'delivery' },
+      { text: 'I count my money to see what I can buy.', img: 'count' },
+      { text: 'A worker at the restaurant makes breakfast.', img: 'worker' },
+      { text: 'People save money for things they want.', img: 'earn' },
+      { text: 'I needed a backpack for my books.', img: 'bring' },
+      { text: 'Three trucks have big wheels.', img: 'delivery' }
+    ];
+
+    let z4Tab = 'words';
+    let z4List = [];
+    let recognition = null;
+
+    function startZ4() {
+      z4List = z4Tab === 'words' ? Z4_WORDS : Z4_SENTENCES;
+      STATE.roundIdx = 0;
+      STATE.totalRounds = z4List.length;
+      currentAdvanceFn = renderZ4;
+      renderZ4();
+    }
+
+    function switchZ4Tab(tab) {
+      AudioEngine.click();
+      z4Tab = tab;
+      startZ4();
+    }
+
+    function renderZ4() {
+      if (STATE.roundIdx >= z4List.length) return openChampionsModal(false);
+      const item = z4List[STATE.roundIdx];
+      updateZoneProgress(`${z4Tab === 'words' ? 'Word Sparkle' : 'Sentence Stage'} ${STATE.roundIdx + 1} / ${z4List.length}`);
+      const stage = document.getElementById('game-stage');
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+      stage.innerHTML = `
+        <div class="flex flex-col items-center justify-between h-full gap-3 pop-in">
+          <!-- Mode Tabs -->
+          <div class="flex gap-2">
+            <button onclick="switchZ4Tab('words')" class="candy-btn px-4 py-1.5 rounded-full text-xs font-bold ${z4Tab==='words' ? 'bg-pink-400 text-white' : 'bg-white border border-pink-200 text-purple-800'}">✨ Word Sparkle</button>
+            <button onclick="switchZ4Tab('sentences')" class="candy-btn px-4 py-1.5 rounded-full text-xs font-bold ${z4Tab==='sentences' ? 'bg-purple-400 text-white' : 'bg-white border border-purple-200 text-purple-800'}">🎤 Sentence Stage</button>
+          </div>
+
+          <div class="text-center">
+            <div class="mb-2">${getVocabSVG(item.img)}</div>
+            <div class="font-display font-bold text-2xl sm:text-3xl text-purple-900 px-4 py-2 rounded-2xl bg-pink-50 border-2 border-pink-200 inline-block">
+              "${item.text}"
+            </div>
+            <div class="flex justify-center gap-2 mt-2.5">
+              <button onclick="AudioEngine.speak('${item.text.replace(/'/g,"\\'")}', 0.94)" class="candy-btn px-4 py-1.5 rounded-full bg-white border-2 border-pink-200 text-purple-800 font-bold text-xs">🔊 Listen Normal</button>
+              <button onclick="AudioEngine.speak('${item.text.replace(/'/g,"\\'")}', 0.72)" class="candy-btn px-4 py-1.5 rounded-full bg-white border-2 border-purple-200 text-purple-800 font-bold text-xs">🐢 Listen Slow</button>
+            </div>
+          </div>
+
+          <!-- Mic Button + Equalizer -->
+          <div class="flex flex-col items-center gap-2">
+            <button id="btn-mic" onclick="startMicCheck()" class="candy-btn px-8 py-4 rounded-full bg-gradient-to-r from-pink-400 via-fuchsia-400 to-purple-500 text-white font-display font-bold text-xl flex items-center gap-2">
+              <span>🎤</span> Tap to Speak!
+            </button>
+            <div id="mic-waves" class="hidden flex items-center gap-1.5 h-9">
+              <div class="wave-bar" style="animation-delay:0s"></div>
+              <div class="wave-bar" style="animation-delay:0.12s"></div>
+              <div class="wave-bar" style="animation-delay:0.24s"></div>
+              <div class="wave-bar" style="animation-delay:0.36s"></div>
+              <div class="wave-bar" style="animation-delay:0.18s"></div>
+            </div>
+            <div id="mic-result" class="text-center text-sm font-bold text-purple-700 min-h-[42px] px-2">
+              ${SpeechRec ? 'Press the microphone and read aloud clearly!' : 'Browser mic unavailable — read aloud to your teacher and tap Teacher Check below!'}
+            </div>
+          </div>
+
+          <!-- Always-Available Teacher Fallback -->
+          <div class="flex flex-wrap justify-center gap-2">
+            <button onclick="teacherApproveSpeak()" class="candy-btn px-5 py-2 rounded-full bg-emerald-400 text-white font-display font-bold text-sm">
+              👩‍🏫 Teacher Check: Great Job! (+1 ★)
+            </button>
+            <button onclick="renderZ4()" class="candy-btn px-4 py-2 rounded-full bg-white border border-pink-200 text-purple-700 font-bold text-sm">
+              🔄 Try Again
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function startMicCheck() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        showToast('🎤 Use Teacher Check on this browser!', 'info');
+        return;
+      }
+      if (recognition) { try { recognition.stop(); } catch(e){} }
+      recognition = new SpeechRec();
+      recognition.lang = 'en-US';
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+
+      const waves = document.getElementById('mic-waves');
+      const res = document.getElementById('mic-result');
+      waves.classList.remove('hidden');
+      res.textContent = 'Listening... speak clearly! 🌸';
+
+      recognition.onresult = (e) => {
+        waves.classList.add('hidden');
+        const heard = e.results[0][0].transcript;
+        const target = z4List[STATE.roundIdx].text;
+        const clean = s => s.toLowerCase().replace(/[^a-z0-9\s]/g, '').trim().split(/\s+/).filter(Boolean);
+        const tWords = clean(target);
+        const hWords = clean(heard);
+        let matched = 0;
+        const pills = tWords.map(w => {
+          const ok = hWords.includes(w);
+          if (ok) matched++;
+          return `<span class="px-2 py-0.5 rounded-lg ${ok ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-600'}">${w}</span>`;
+        }).join(' ');
+
+        const pct = Math.round((matched / Math.max(1, tWords.length)) * 100);
+        res.innerHTML = `
+          <div class="mb-1">Heard: <span class="text-pink-600">"${heard}"</span> • Score: <span class="text-purple-900 font-extrabold">${pct}%</span></div>
+          <div class="flex flex-wrap justify-center gap-1">${pills}</div>
+        `;
+        if (pct >= 75) {
+          AudioEngine.correct();
+          awardStarToCurrent('speaking', 1);
+          showToast(`🎤 ${pct}% Voice Idol, ${getActiveStudent().name}! +1 ★`, 'success');
+          setTimeout(() => advanceAfterAnswer(renderZ4), 1700);
+        } else {
+          AudioEngine.wrong();
+          showToast(`💖 ${pct}% — Almost! Try once more!`, 'info');
+        }
+      };
+
+      recognition.onerror = () => {
+        waves.classList.add('hidden');
+        res.textContent = 'Mic could not hear clearly — try again or use Teacher Check!';
+      };
+      recognition.onend = () => waves.classList.add('hidden');
+      recognition.start();
+    }
+
+    function teacherApproveSpeak() {
+      AudioEngine.correct();
+      awardStarToCurrent('speaking', 1);
+      showToast(`🌟 Awesome speaking, ${getActiveStudent().name}! +1 ★`, 'success');
+      advanceAfterAnswer(renderZ4);
+    }
+
+    /* ============================================================
+       ZONE 5: SPARKLE SPELLING DOCTOR (FIX BROKEN WORDS!)
+       ============================================================ */
+    const Z5_SPELLING = [
+      { img: 'delivery', sentence: 'The <span class="text-rose-500 underline decoration-wavy">dilivery</span> truck arrived.', ans: 'delivery' },
+      { img: 'neighborhood', sentence: 'My <span class="text-rose-500 underline decoration-wavy">nayborhood</span> has a park.', ans: 'neighborhood' },
+      { img: 'pie', sentence: 'I ate warm apple <span class="text-rose-500 underline decoration-wavy">pye</span>.', ans: 'pie' },
+      { img: 'night', sentence: 'Stars shine bright at <span class="text-rose-500 underline decoration-wavy">nite</span>.', ans: 'night' },
+      { img: 'factory', sentence: 'The <span class="text-rose-500 underline decoration-wavy">factry</span> makes shoes.', ans: 'factory' },
+      { img: 'worker', sentence: 'She is a kind <span class="text-rose-500 underline decoration-wavy">workr</span>.', ans: 'worker' },
+      { img: 'count', sentence: 'I <span class="text-rose-500 underline decoration-wavy">kount</span> my coins.', ans: 'count' },
+      { img: 'service', sentence: 'Cutting hair is a <span class="text-rose-500 underline decoration-wavy">survice</span>.', ans: 'service' },
+      { img: 'fly', sentence: 'Birds <span class="text-rose-500 underline decoration-wavy">flie</span> in the sky.', ans: 'fly' },
+      { img: 'light', sentence: 'Please turn on the <span class="text-rose-500 underline decoration-wavy">lite</span>.', ans: 'light' },
+      { img: 'earn', sentence: 'The boy works to <span class="text-rose-500 underline decoration-wavy">urn</span> money.', ans: 'earn' },
+      { img: 'bring', sentence: 'Dear Aunt Olga, thank you for the pink <span class="text-rose-500 underline decoration-wavy">bakpak</span>!', ans: 'backpack' },
+      { img: 'store', sentence: 'I went to the <span class="text-rose-500 underline decoration-wavy">stor</span> with my mom.', ans: 'store' },
+      { img: 'ship', sentence: 'A big cargo <span class="text-rose-500 underline decoration-wavy">shyp</span> sails.', ans: 'ship' }
+    ];
+
+    let z5List = [];
+    let z5HintCount = 0;
+
+    function startZ5() {
+      z5List = shuffle(Z5_SPELLING);
+      STATE.totalRounds = z5List.length;
+      currentAdvanceFn = renderZ5;
+      renderZ5();
+    }
+
+    function renderZ5() {
+      if (STATE.roundIdx >= z5List.length) return openChampionsModal(false);
+      const item = z5List[STATE.roundIdx];
+      z5HintCount = 0;
+      STATE.locked = false;
+      updateZoneProgress(`Spelling Doctor ${STATE.roundIdx + 1} / ${z5List.length}`);
+      const tiles = shuffle(item.ans.split(''));
+      const stage = document.getElementById('game-stage');
+
+      stage.innerHTML = `
+        <div class="flex flex-col items-center justify-between h-full gap-3 pop-in">
+          <div class="text-center">
+            <div class="mb-1">${getVocabSVG(item.img)}</div>
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-purple-900">${item.sentence}</h3>
+            <p class="text-xs font-bold text-pink-600 mt-1">Type the correct spelling OR tap the candy letter tiles!</p>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-2 w-full max-w-md">
+            <input id="z5-input" type="text" autocomplete="off" spellcheck="false"
+              class="flex-1 min-w-[180px] px-4 py-3 rounded-2xl bg-white border-2 border-pink-300 focus:border-purple-500 focus:outline-none font-display font-bold text-2xl text-center text-purple-900 tracking-wider"
+              placeholder="Fix the word..." onkeydown="if(event.key==='Enter') checkZ5()" />
+            <button onclick="checkZ5()" class="candy-btn px-6 py-3 rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-400 text-white font-display font-bold text-lg">Check ✓</button>
+          </div>
+
+          <!-- Candy Letter Tiles -->
+          <div class="flex flex-wrap justify-center gap-2 max-w-lg">
+            ${tiles.map((ch, idx) => `
+              <button id="z5-t-${idx}" onclick="tapZ5Tile('${ch}', ${idx})" class="candy-btn w-11 h-11 rounded-2xl bg-pink-100 border-2 border-pink-300 text-purple-900 font-display font-bold text-xl uppercase">
+                ${ch}
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="flex gap-2">
+            <button onclick="AudioEngine.speak('${item.ans}')" class="candy-btn px-4 py-1.5 rounded-full bg-white border border-pink-200 text-purple-800 font-bold text-xs">🔊 Hear Word</button>
+            <button onclick="giveZ5Hint()" class="candy-btn px-4 py-1.5 rounded-full bg-amber-100 border border-amber-300 text-amber-800 font-bold text-xs">💡 1-Letter Hint</button>
+            <button onclick="renderZ5()" class="candy-btn px-4 py-1.5 rounded-full bg-white border border-pink-200 text-purple-700 font-bold text-xs">Clear</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function tapZ5Tile(ch, idx) {
+      AudioEngine.click();
+      const inp = document.getElementById('z5-input');
+      inp.value += ch;
+      document.getElementById(`z5-t-${idx}`).disabled = true;
+    }
+
+    function giveZ5Hint() {
+      AudioEngine.click();
+      const ans = z5List[STATE.roundIdx].ans;
+      z5HintCount = Math.min(ans.length, z5HintCount + 1);
+      document.getElementById('z5-input').value = ans.slice(0, z5HintCount);
+    }
+
+    function checkZ5() {
+      if (STATE.locked) return;
+      const ans = z5List[STATE.roundIdx].ans.toLowerCase();
+      const val = document.getElementById('z5-input').value.trim().toLowerCase();
+      if (val === ans) {
+        STATE.locked = true;
+        AudioEngine.correct();
+        awardStarToCurrent('spelling', 1);
+        showToast(`🩺 Spelling Doctor ${getActiveStudent().name}! "${ans}" +1 ★`, 'success');
+        setTimeout(() => advanceAfterAnswer(renderZ5), 1100);
+      } else {
+        AudioEngine.wrong();
+        showToast('💖 Almost! Check the letters and try again!', 'error');
+      }
+    }
+
+    /* ============================================================
+       ZONE 6: DELIVERY POEM, RHYMES & IDEA WEB GARDEN
+       ============================================================ */
+    const Z6_ROUNDS = [
+      { type: 'mc', tag: 'Poem Author', q: 'Who wrote the poem "Delivery" (and wrote over 100 books & was a 1st-grade teacher)?', ans: 'Anastasia Suen', opts: ['Anastasia Suen', 'Wade Zahares', 'Aunt Olga', 'Sophie'] },
+      { type: 'mc', tag: 'Poem Illustrator', q: 'Who illustrated "Delivery" and loves to paint whenever he can?', ans: 'Wade Zahares', opts: ['Wade Zahares', 'Anastasia Suen', 'Sophie', 'Haruto'] },
+      { type: 'mc', tag: 'Rhyme Match', q: '"A new day is on its way." Which two words rhyme?', ans: 'day & way', opts: ['day & way', 'new & its', 'a & on', 'way & new'] },
+      { type: 'mc', tag: 'Rhyme Match', q: '"Trucks on roads carry loads." Which two words rhyme?', ans: 'roads & loads', opts: ['roads & loads', 'trucks & carry', 'on & loads', 'trucks & roads'] },
+      { type: 'mc', tag: 'Compare Genres', q: 'How are "Delivery" and "Money" different?', ans: '"Delivery" is a Poem with rhymes; "Money" is a Fact Sheet with facts.', opts: ['"Delivery" is a Poem with rhymes; "Money" is a Fact Sheet with facts.', 'Both are Thank You Letters.', '"Delivery" is a Fact Sheet; "Money" is a Poem.'] },
+      { type: 'mc', tag: 'Ask Questions Frame', q: 'I read: "I need the paper every day." I ask: "What is the paper?" I read again and found out...', ans: 'The paper is the newspaper.', opts: ['The paper is the newspaper.', 'The paper is a skateboard.', 'The paper is a factory.'] },
+      { type: 'mc', tag: 'Things We Buy vs Free', q: 'Which group belongs in "Things That Are Free"?', ans: 'friends, sunshine, the park', opts: ['friends, sunshine, the park', 'shoes, milk, toys', 'skateboard, backpack, pie'] },
+      { type: 'web', center: 'How do we get what we need and want?', correct: ['parents', 'delivery', 'Internet', 'store'], decoys: ['clouds', 'sleep'] },
+      { type: 'web', center: 'How do goods get to stores and people?', correct: ['trucks', 'ships', 'trains', 'planes'], decoys: ['pillows', 'swings'] }
+    ];
+
+    let z6Found = [];
+    function startZ6() {
+      STATE.totalRounds = Z6_ROUNDS.length;
+      currentAdvanceFn = renderZ6;
+      renderZ6();
+    }
+
+    function renderZ6() {
+      if (STATE.roundIdx >= Z6_ROUNDS.length) return openChampionsModal(false);
+      const r = Z6_ROUNDS[STATE.roundIdx];
+      STATE.locked = false;
+      z6Found = [];
+      updateZoneProgress(`Garden Quest ${STATE.roundIdx + 1} / ${Z6_ROUNDS.length}`);
+      const stage = document.getElementById('game-stage');
+
+      if (r.type === 'mc') {
+        stage.innerHTML = `
+          <div class="flex flex-col items-center justify-between h-full gap-4 pop-in">
+            <div class="text-center">
+              <span class="px-3 py-1 rounded-full bg-sky-100 text-sky-700 text-xs font-bold uppercase">${r.tag}</span>
+              <h3 class="font-display font-bold text-xl sm:text-2xl text-purple-900 mt-2 max-w-2xl">${r.q}</h3>
+            </div>
+            <div class="grid grid-cols-1 gap-3 w-full max-w-xl">
+              ${shuffle(r.opts).map(o => `
+                <button onclick="checkZ6MC('${o.replace(/'/g,"\\'")}')" class="candy-btn p-4 rounded-2xl bg-white border-2 border-sky-200 hover:border-pink-400 font-display font-bold text-base sm:text-lg text-purple-900">
+                  🌸 ${o}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else {
+        const chips = shuffle([...r.correct, ...r.decoys]);
+        stage.innerHTML = `
+          <div class="flex flex-col items-center justify-between h-full gap-4 pop-in">
+            <div class="text-center">
+              <span class="px-3 py-1 rounded-full bg-purple-100 text-purple-700 text-xs font-bold uppercase">Idea Web Builder</span>
+              <h3 class="font-display font-bold text-xl text-purple-900 mt-1">Tap the 4 TRUE details for this Big Idea!</h3>
+            </div>
+            <div class="w-full max-w-xl p-4 rounded-3xl bg-pink-50/80 border-2 border-pink-200 text-center">
+              <div class="inline-block px-5 py-2.5 rounded-2xl bg-gradient-to-r from-pink-400 to-purple-400 text-white font-display font-bold text-base sm:text-lg mb-3">
+                ${r.center}
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                ${[0,1,2,3].map(i => `<div id="z6-slot-${i}" class="h-11 rounded-xl border-2 border-dashed border-pink-300 bg-white flex items-center justify-center font-bold text-xs text-pink-400">Detail ${i+1}</div>`).join('')}
+              </div>
+            </div>
+            <div class="flex flex-wrap justify-center gap-2.5">
+              ${chips.map(c => `
+                <button id="z6-c-${c}" onclick="tapZ6Web('${c}')" class="candy-btn px-4 py-2.5 rounded-2xl bg-white border-2 border-purple-200 font-display font-bold text-purple-900">
+                  ${c}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function checkZ6MC(choice) {
+      if (STATE.locked) return;
+      const r = Z6_ROUNDS[STATE.roundIdx];
+      if (choice === r.ans) {
+        STATE.locked = true;
+        AudioEngine.correct();
+        awardStarToCurrent('reading', 1);
+        showToast(`🌸 Brilliant, ${getActiveStudent().name}! +1 ★`, 'success');
+        setTimeout(() => advanceAfterAnswer(renderZ6), 1000);
+      } else {
+        AudioEngine.wrong();
+        showToast('💖 Try another answer!', 'error');
+      }
+    }
+
+    function tapZ6Web(word) {
+      if (STATE.locked || z6Found.includes(word)) return;
+      const r = Z6_ROUNDS[STATE.roundIdx];
+      if (r.correct.includes(word)) {
+        const idx = z6Found.length;
+        z6Found.push(word);
+        AudioEngine.correct();
+        document.getElementById(`z6-c-${word}`).disabled = true;
+        const slot = document.getElementById(`z6-slot-${idx}`);
+        slot.className = 'h-11 rounded-xl border-2 border-emerald-400 bg-emerald-50 flex items-center justify-center font-display font-bold text-sm text-emerald-700 pop-in';
+        slot.textContent = '✓ ' + word;
+        if (z6Found.length === 4) {
+          STATE.locked = true;
+          awardStarToCurrent('reading', 1);
+          showToast(`🕸️ Idea Web Complete, ${getActiveStudent().name}! +1 ★`, 'success');
+          setTimeout(() => advanceAfterAnswer(renderZ6), 1100);
+        }
+      } else {
+        AudioEngine.wrong();
+        showToast(`🤭 "${word}" is a decoy!`, 'error');
+      }
+    }
+
+    /* ============================================================
+       ZONE 7: GRAMMAR & SUBJECT-VERB CAFÉ
+       ============================================================ */
+    const Z7_GRAMMAR = [
+      { img: 'delivery', q: 'Fix the sentence: "I likes to swim."', ans: 'I like to swim.', opts: ['I like to swim.', 'I liking to swim.', 'I is like to swim.'] },
+      { img: 'bring', q: 'Fix the sentence: "They has many books."', ans: 'They have many books.', opts: ['They have many books.', 'They is many books.', 'They haves many books.'] },
+      { img: 'delivery', q: 'Choose the right verb: "The truck ___ big." (one truck)', ans: 'is', opts: ['is', 'are', 'have'] },
+      { img: 'delivery', q: 'Choose the right verb: "The truck ___ a flat tire." (one truck)', ans: 'has', opts: ['has', 'have', 'are'] },
+      { img: 'ship', q: 'Choose the right verb: "The boxes ___ heavy." (more than one)', ans: 'are', opts: ['are', 'is', 'has'] },
+      { img: 'ship', q: 'Choose the right verb: "The boxes ___ cans in them."', ans: 'have', opts: ['have', 'has', 'is'] },
+      { img: 'delivery', q: 'Choose the right verb: "Three trucks ___ big wheels."', ans: 'have', opts: ['have', 'has', 'is'] },
+      { img: 'worker', q: 'Choose the right verb: "A worker ___ breakfast at the café."', ans: 'makes', opts: ['makes', 'make', 'are'] }
+    ];
+
+    function startZ7() {
+      STATE.totalRounds = Z7_GRAMMAR.length;
+      currentAdvanceFn = renderZ7;
+      renderZ7();
+    }
+
+    function renderZ7() {
+      if (STATE.roundIdx >= Z7_GRAMMAR.length) return openChampionsModal(false);
+      const q = Z7_GRAMMAR[STATE.roundIdx];
+      STATE.locked = false;
+      updateZoneProgress(`Grammar Café ${STATE.roundIdx + 1} / ${Z7_GRAMMAR.length}`);
+      const stage = document.getElementById('game-stage');
+      stage.innerHTML = `
+        <div class="flex flex-col items-center justify-between h-full gap-4 pop-in">
+          <div class="text-center">
+            <div class="mb-2">${getVocabSVG(q.img)}</div>
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-purple-900 max-w-2xl">${q.q}</h3>
+          </div>
+          <div class="grid grid-cols-1 gap-3 w-full max-w-lg">
+            ${shuffle(q.opts).map(o => `
+              <button onclick="checkZ7('${o.replace(/'/g,"\\'")}')" class="candy-btn py-4 px-5 rounded-2xl bg-white border-2 border-rose-200 hover:border-pink-400 font-display font-bold text-lg text-purple-900">
+                🧁 ${o}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function checkZ7(choice) {
+      if (STATE.locked) return;
+      const q = Z7_GRAMMAR[STATE.roundIdx];
+      if (choice === q.ans) {
+        STATE.locked = true;
+        AudioEngine.correct();
+        awardStarToCurrent('grammar', 1);
+        showToast(`🧁 Sweet Grammar, ${getActiveStudent().name}! +1 ★`, 'success');
+        setTimeout(() => advanceAfterAnswer(renderZ7), 1000);
+      } else {
+        AudioEngine.wrong();
+        showToast('💖 Check if the subject is ONE or MORE THAN ONE!', 'error');
+      }
+    }
+
+    /* ============================================================
+       ZONE 8: GRAND TIARA BOSS SHOWDOWN (NO TIMER TEAM FINALE!)
+       ============================================================ */
+    const Z8_BOSS_QS = [
+      { tag: 'Confusing Flag!', domain: 'flags', flag: 'NZ', q: '4 RED stars with white borders — which country is this?', ans: 'New Zealand', opts: ['New Zealand', 'Australia', 'United Kingdom', 'USA'] },
+      { tag: 'Currency Trap!', domain: 'currency', q: 'London is in Europe! Which currency does the UK use?', ans: 'British Pound (£)', opts: ['British Pound (£)', 'Euro (€)', 'Swiss Franc (CHF)', 'US Dollar ($)'] },
+      { tag: 'Spelling Fix!', domain: 'spelling', q: 'Which is the CORRECT spelling of "dilivery"?', ans: 'delivery', opts: ['delivery', 'delivary', 'dilivery', 'delivry'] },
+      { tag: 'Grammar Café!', domain: 'grammar', q: 'Fix: "The boxes ___ cans in them."', ans: 'have', opts: ['have', 'has', 'is', 'am'] },
+      { tag: 'Confusing Flag!', domain: 'flags', flag: 'IE', q: 'Green on the LEFT, Orange on the RIGHT — which country?', ans: 'Ireland', opts: ['Ireland', 'Ivory Coast', 'Italy', 'India'] },
+      { tag: 'Currency Trap!', domain: 'currency', q: 'India uses the Rupee (₹). What does INDONESIA use?', ans: 'Rupiah (Rp)', opts: ['Rupiah (Rp)', 'Rupee (₹)', 'Ruble (₽)', 'Ringgit (RM)'] },
+      { tag: 'Phonics Sparkle!', domain: 'vocab', q: 'Which word has the Long "i" sound spelled "igh"?', ans: 'bright', opts: ['bright', 'eight', 'pie', 'fly'] },
+      { tag: 'Coin Math!', domain: 'currency', q: '1 Quarter (25¢) + 2 Dimes (20¢) + 1 Nickel (5¢) = ?', ans: '50¢', opts: ['50¢', '40¢', '60¢', '35¢'] },
+      { tag: 'Poem Trivia!', domain: 'reading', q: 'Who wrote the poem "Delivery"?', ans: 'Anastasia Suen', opts: ['Anastasia Suen', 'Wade Zahares', 'Sophie', 'Aunt Olga'] },
+      { tag: 'Confusing Flag!', domain: 'flags', flag: 'BD', q: 'Red circle on dark GREEN — which country is this?', ans: 'Bangladesh', opts: ['Bangladesh', 'Japan', 'Palau', 'Niger'] },
+      { tag: 'Grammar Café!', domain: 'grammar', q: 'Fix: "They ___ many books."', ans: 'have', opts: ['have', 'has', 'is', 'likes'] },
+      { tag: 'Voice Power-Attack!', domain: 'speaking', q: 'Say aloud together: "A new day is on its way!" Then tap MAGIC BEAM!', ans: 'MAGIC BEAM! ✨', opts: ['MAGIC BEAM! ✨'] }
+    ];
+
+    let bossHP = 12;
+    function startZ8() {
+      bossHP = 12;
+      STATE.totalRounds = Z8_BOSS_QS.length;
+      currentAdvanceFn = renderZ8;
+      renderZ8();
+    }
+
+    function renderZ8() {
+      if (bossHP <= 0 || STATE.roundIdx >= Z8_BOSS_QS.length) {
+        return openChampionsModal(true);
+      }
+      const q = Z8_BOSS_QS[STATE.roundIdx];
+      STATE.locked = false;
+      updateZoneProgress(`Boss Battle • Turn ${STATE.roundIdx + 1} / ${Z8_BOSS_QS.length}`);
+      const stage = document.getElementById('game-stage');
+
+      stage.innerHTML = `
+        <div class="flex flex-col items-center justify-between h-full gap-3 pop-in">
+          <!-- Kawaii Mix-Up Dragon Boss Bar -->
+          <div class="w-full flex flex-wrap items-center justify-between gap-3 p-3 rounded-2xl bg-gradient-to-r from-purple-100 via-pink-100 to-amber-100 border-2 border-pink-300">
+            <div class="flex items-center gap-3">
+              <div id="boss-sprite" class="text-5xl boss-float">🐉👑</div>
+              <div>
+                <div class="font-display font-bold text-purple-900 text-base sm:text-lg">Mix-Up Crown Dragon</div>
+                <div class="text-xs font-bold text-pink-600">HP: ${'💖'.repeat(Math.max(0, bossHP))}</div>
+              </div>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-white border border-pink-300 font-display font-bold text-xs text-purple-800">${q.tag}</span>
+          </div>
+
+          ${q.flag ? `<div class="w-40 h-26">${getFlagSVG(q.flag)}</div>` : ''}
+          <h3 class="font-display font-bold text-xl sm:text-2xl text-purple-900 text-center max-w-2xl">${q.q}</h3>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full max-w-xl">
+            ${shuffle(q.opts).map(o => `
+              <button onclick="checkZ8('${o.replace(/'/g,"\\'")}')" class="candy-btn py-4 px-5 rounded-2xl bg-gradient-to-r from-white to-pink-50 border-2 border-pink-300 hover:border-purple-400 font-display font-bold text-lg text-purple-900">
+                ✨ ${o}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function checkZ8(choice) {
+      if (STATE.locked) return;
+      const q = Z8_BOSS_QS[STATE.roundIdx];
+      if (choice === q.ans) {
+        STATE.locked = true;
+        bossHP = Math.max(0, bossHP - 1);
+        AudioEngine.harp();
+        const sp = document.getElementById('boss-sprite');
+        if (sp) sp.classList.add('boss-hit');
+        awardStarToCurrent(q.domain, 2);
+        showToast(`🌈 RAINBOW HIT by ${getActiveStudent().name}! +2 ★`, 'success');
+        setTimeout(() => advanceAfterAnswer(renderZ8), 1100);
+      } else {
+        AudioEngine.wrong();
+        showToast('🐉 Dragon giggled! Try another answer!', 'error');
+      }
+    }
+
+    /* ============================================================
+       9. BOOTSTRAP
+       ============================================================ */
+    window.onload = function () {
+      initPetals();
+      if ('speechSynthesis' in window) window.speechSynthesis.getVoices();
+      const row = document.getElementById('title-students-row');
+      row.innerHTML = STUDENTS.map(s => `
+        <div class="flex flex-col items-center p-2 rounded-2xl bg-white/80 border-2 border-pink-200 shadow-sm">
+          <div class="w-12 h-12 sm:w-14 sm:h-14 mb-1">${makeAvatarSVG(s.id)}</div>
+          <span class="font-display font-bold text-xs sm:text-sm text-purple-900">${s.name}</span>
+        </div>
+      `).join('');
+    };
+  </script>
+</body>
+</html>
